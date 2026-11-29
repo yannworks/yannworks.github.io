@@ -1,15 +1,8 @@
 {
   "login": "yannworks",
-  "fetchedAt": "2026-11-28T04:15:38.071Z",
+  "fetchedAt": "2026-11-29T03:17:44.824Z",
   "total": 192,
   "days": [
-    {"date": "2025-11-23", "count": 0, "level": 0},
-    {"date": "2025-11-24", "count": 0, "level": 0},
-    {"date": "2025-11-25", "count": 0, "level": 0},
-    {"date": "2025-11-26", "count": 0, "level": 0},
-    {"date": "2025-11-27", "count": 0, "level": 0},
-    {"date": "2025-11-28", "count": 0, "level": 0},
-    {"date": "2025-11-29", "count": 0, "level": 0},
     {"date": "2025-11-30", "count": 0, "level": 0},
     {"date": "2025-12-01", "count": 0, "level": 0},
     {"date": "2025-12-02", "count": 0, "level": 0},
@@ -373,6 +366,7 @@
     {"date": "2026-11-25", "count": 0, "level": 0},
     {"date": "2026-11-26", "count": 0, "level": 0},
     {"date": "2026-11-27", "count": 0, "level": 0},
-    {"date": "2026-11-28", "count": 0, "level": 0}
+    {"date": "2026-11-28", "count": 0, "level": 0},
+    {"date": "2026-11-29", "count": 0, "level": 0}
   ]
 }
