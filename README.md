@@ -1,8 +1,10 @@
 # yannworks.github.io
 
+<p>
 <a href="https://yannworks.github.io">
   <img src="docs/readme/tour.gif" width="960" alt="The page opens: icons circle a globe and land in the text. Pointing at the word france raises an Eiffel tower on the globe. Then a flask flies off the globe and pours stickers into a drawer.">
 </a>
+</p>
 
 I'm Yann, a student in France, and this is my portfolio. It's live at [yannworks.github.io](https://yannworks.github.io).
 
