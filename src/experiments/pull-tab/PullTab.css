@@ -1,0 +1,236 @@
+.pull-tab {
+  /* Everything comes from the text color, so it fits any page and both themes. */
+  --pull-tab-line: color-mix(in oklab, currentColor 16%, transparent);
+  --pull-tab-line-strong: color-mix(in oklab, currentColor 42%, transparent);
+  --pull-tab-muted: color-mix(in oklab, currentColor 68%, transparent);
+  --pull-tab-font: 0.9375rem;
+  --pull-tab-pad: 14px;
+
+  width: 100%;
+  border-top: 1px solid var(--pull-tab-line);
+  font-size: var(--pull-tab-font);
+  line-height: 1.5;
+}
+
+.pull-tab[data-size='sm'] {
+  --pull-tab-font: 0.875rem;
+  --pull-tab-pad: 10px;
+}
+
+.pull-tab[data-size='lg'] {
+  --pull-tab-font: 1.0625rem;
+  --pull-tab-pad: 18px;
+}
+
+.pull-tab__item {
+  /* The paper the drawer is made of. */
+  --pull-tab-paper: color-mix(in oklab, currentColor 3.5%, transparent);
+  --pull-tab-edge: color-mix(in oklab, currentColor 14%, transparent);
+  --pull-tab-ring: transparent;
+
+  border-bottom: 1px solid var(--pull-tab-line);
+  /* A front goes over its own drawer, not over the page. Without this, Chromium puts the fronts of all the rows in one
+     tall layer, and while the page scrolls its last pixels show an old picture of another drawer. */
+  isolation: isolate;
+}
+
+/* Doubled class so the page's own heading styles don't reach the questions. */
+.pull-tab .pull-tab__heading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* The row is the front of the drawer: it sits above it, and the drawer slides out from under it. */
+.pull-tab__front {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+.pull-tab__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.pull-tab__trigger {
+  display: block;
+  width: 100%;
+  padding: var(--pull-tab-pad) 54px var(--pull-tab-pad) 10px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pull-tab__trigger:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* Once the drawer shows, the front gets its crisp lower edge. */
+.pull-tab__item[data-visible] .pull-tab__front {
+  box-shadow: 0 1px 0 var(--pull-tab-line);
+}
+
+/* Pulled past its end, there's still paper behind. */
+.pull-tab__panel {
+  overflow: clip;
+  background: var(--pull-tab-paper);
+}
+
+.pull-tab__drawer {
+  padding: var(--pull-tab-pad) 10px;
+  color: var(--pull-tab-muted);
+  background: var(--pull-tab-paper);
+}
+
+.pull-tab__drawer > :first-child {
+  margin-top: 0;
+}
+
+.pull-tab__drawer > :last-child {
+  margin-bottom: 0;
+}
+
+/* The handle: a cup pull in the drawer's own paper, at the right end of its row and never out of it, except in
+   a hand that pulls. 44 px to touch, and a finger that starts there pulls instead of scrolling. */
+.pull-tab__tab {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pull-tab__grip {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 24px;
+  border-radius: 3px 3px 12px 12px;
+  color: var(--pull-tab-chevron, currentColor);
+  background: var(--pull-tab-paper);
+  /* Its own thickness: it stands out of the row, and gives way under a finger. The ring is only seen over
+     its drawer, which is made of the same paper. */
+  box-shadow:
+    inset 0 -3px 0 var(--pull-tab-edge),
+    0 0 0 2px var(--pull-tab-ring);
+  transition:
+    translate var(--answer),
+    box-shadow var(--answer);
+}
+
+.pull-tab__grip path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transform-origin: 8px 8.25px;
+}
+
+/* Before the script, and at rest: up means it closes. */
+.pull-tab__item[data-state='open'] .pull-tab__grip path {
+  transform: scaleY(-1);
+}
+
+.pull-tab__item[data-held] :is(.pull-tab__tab, .pull-tab__edge) {
+  cursor: grabbing;
+}
+
+/* It lies over the row, so nothing in the row moves when it shows up. */
+.pull-tab__aside {
+  position: absolute;
+  inset: 0 44px 0 auto;
+  display: grid;
+  align-items: center;
+  transition:
+    opacity var(--answer),
+    visibility var(--answer);
+}
+
+.pull-tab__item[data-state='closed'] .pull-tab__aside {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pull-tab__item[data-disabled] .pull-tab__tab {
+  display: none;
+}
+
+/* The lower edge of an open drawer, to push it back from where you are. */
+.pull-tab__drawer {
+  position: relative;
+}
+
+.pull-tab__edge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pull-tab__edge::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--pull-tab-edge);
+}
+
+/* A hand near the row: the handle comes a little towards it, the way it goes. */
+@media (hover: hover) and (pointer: fine) {
+  .pull-tab__front:hover .pull-tab__grip {
+    translate: 0 2px;
+  }
+
+  .pull-tab__item[data-state='open'] .pull-tab__front:hover .pull-tab__grip {
+    translate: 0 -2px;
+  }
+}
+
+.pull-tab__item[data-held] .pull-tab__grip {
+  translate: none;
+  box-shadow:
+    inset 0 -1px 0 var(--pull-tab-edge),
+    0 0 0 2px var(--pull-tab-ring);
+}
+
+/* What the drawer grows or shrinks by isn't taken back by the browser: the row stays under the hand. */
+:root:has(.pull-tab) {
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pull-tab__grip {
+    transition: none;
+  }
+
+  .pull-tab__front:hover .pull-tab__grip {
+    translate: none !important;
+  }
+}

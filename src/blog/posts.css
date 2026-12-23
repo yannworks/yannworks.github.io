@@ -1,0 +1,70 @@
+/* The posts, in rows with the same places as the experiments above them (home.css): a sign, a name, what it's
+   about. What's different is said by the row: a date, and an arrow, because it opens a page. */
+.posts {
+  margin: 0 calc(-1 * var(--bleed));
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.posts li {
+  border-bottom: 1px solid var(--line);
+}
+
+.posts a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--gap-row);
+  padding: var(--gap-row) var(--bleed);
+}
+
+.posts .ico {
+  display: block;
+  width: var(--sign);
+  height: var(--sign);
+}
+
+.posts__words {
+  display: grid;
+  /* As in home.css. */
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  font: var(--text-name);
+  text-wrap: pretty;
+}
+
+.posts__words > .muted {
+  grid-column: 2;
+  font: var(--text-body);
+}
+
+.posts__words > .posts__date {
+  font: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+
+/* In the place where a drawer has its grip. */
+.posts__go {
+  width: 1rem;
+  margin-inline: calc((var(--thumb) - 1rem) / 2 - var(--gap-row)) calc((var(--thumb) - 1rem) / 2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .posts a:hover {
+    --icon-paper: var(--sheet);
+    background: var(--sheet);
+  }
+}
+
+/* No room for two things on a line: one under the other. */
+@media (max-width: 599px) {
+  .posts__words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .posts__words > .muted {
+    grid-column: 1;
+    font: var(--text-note);
+  }
+}

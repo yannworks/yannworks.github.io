@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import First from '../openings/First.astro'
+import Intro from '../home/Intro.astro'
+import Home from '../home/Home'
+import '../home/home.css'
+import { SITE } from '../site'
+import drawers from '../home/drawers.js?raw'
+// What the opening has to do before the first frame, inside the page.
+import first from '../openings/orbit/first.js?raw'
+import { getPosts, row } from '../posts'
+
+const posts = (await getPosts()).map(row)
+---
+
+<Base title={SITE.title} description={SITE.description}>
+  <First />
+  <main class="page home">
+    <Intro posts={posts.length} />
+    <Home client:load posts={posts} />
+  </main>
+  <script is:inline id="drawers" set:html={drawers} />
+  {/* Without a script, a drawer doesn't open: nothing says it does. */}
+  <noscript><style is:inline>.pull-tab__tab { display: none } .pull-tab__trigger { pointer-events: none }</style></noscript>
+  <script is:inline set:html={first} />
+  <script>
+    import '../openings'
+  </script>
+</Base>

@@ -1,0 +1,176 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--accent, var(--ink));
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/* On the body: written on the root it would put 16 px back on a big screen (scale.css). */
+body {
+  font: var(--text-body);
+}
+
+/* `:where`: whatever a page says wins, in any order of the files. */
+:where(body, h1, h2, h3, p) {
+  margin: 0;
+}
+
+:where(h1, h2, h3) {
+  font: inherit;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Neither follows the color picked in color bloom: white on white is nowhere. */
+::selection {
+  color: var(--paper);
+  background: var(--link);
+}
+
+/* The page owns keyboard focus, including controls that ship with their own rings.
+   On the globe the name is the target we can outline without crossing the drawing. */
+:root .page :focus-visible,
+.places a:focus-visible .places__name {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.page .places a:focus-visible {
+  outline: none;
+}
+
+.places a:focus-visible .places__name {
+  border-radius: var(--corner-small);
+}
+
+/* A thing with corners of its own keeps them. */
+:where(:focus-visible) {
+  border-radius: var(--corner-small);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* What says « this leads somewhere »: a small arrow under it, whose tip is loose, like the pieces of the icons. In the
+   sentence, under a name of the globe that's pointed at, under the last line of a post. The shaft stops short of
+   the tip, and all of it stays under the word without taking room from it. */
+:is(.lead a, .post__end .mark, .places [data-on] .places__name)::after {
+  --half: calc(var(--link-line) / 2);
+  content: '';
+  position: absolute;
+  inset: auto 0 var(--mark-drop, -0.26em);
+  height: 0.32em;
+  background: var(--link);
+  clip-path: polygon(
+    0 calc(50% - var(--half)), calc(100% - 0.38em) calc(50% - var(--half)), calc(100% - 0.38em) calc(50% + var(--half)), 0 calc(50% + var(--half)),
+    0 calc(50% - var(--half)), calc(100% - 0.28em) calc(50% - var(--half)), calc(100% - 0.28em) 0,
+    100% 50%, calc(100% - 0.28em) 100%, calc(100% - 0.28em) calc(50% - var(--half))
+  );
+}
+
+/* The focus ring takes its place. */
+:is(.lead a, .post__end .mark, .places a):focus-visible::after,
+.places a:focus-visible .places__name::after {
+  opacity: 0;
+}
+
+@media (forced-colors: active) {
+  :is(.lead a, .post__end .mark, .places [data-on] .places__name)::after {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+/* Inside a text that's read, links come close to each other: the shaft alone, as thick, as far from the words. */
+.prose a {
+  text-decoration: underline var(--link-line) var(--link);
+  text-underline-offset: 0.31em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.code, .prose a):hover {
+    color: var(--link);
+  }
+}
+
+/* Every page has the same edges. */
+.page {
+  width: min(100% - 2 * var(--page-side), var(--page));
+  margin-inline: auto;
+  padding-block: var(--page-top) var(--gap-section);
+}
+
+/* The way back (layouts/Back.astro). Its sign and its words stand where a row has its own. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-row);
+  min-height: var(--thumb);
+  font: var(--text-name);
+}
+
+.back .ico {
+  width: var(--sign);
+  height: var(--sign);
+}
+
+.back__name {
+  display: inline-block;
+  view-transition-name: yann;
+}
+
+/* A page of text: signs hang on the edge of the page, everything that's read starts where the names
+   start at home. On a phone there's no room to hang anything. */
+@media (min-width: 760px) {
+  .hung > :not(.back) {
+    margin-inline-start: var(--col-name);
+  }
+}
+
+/* A drawer, or an experiment in a post, is made of paper in the hue of its icon (`data-i-tone`), by one
+   rule. `--drawer-deep` is the same paper in the shade: an edge, a hollow. */
+:is(.drawers > .pull-tab__item, .live) {
+  --hue: var(--i-solid);
+  --drawer: color-mix(in oklab, var(--hue) 14%, var(--paper));
+  --drawer-deep: color-mix(in oklab, var(--hue) 30%, var(--paper));
+}
+
+/* The color you pick in color bloom paints its own paper. */
+:is(.drawers > .pull-tab__item, .live):has([data-stage='color-bloom']) {
+  --hue: var(--accent, var(--i-solid));
+}
+
+@supports (color: oklch(from red l c h)) {
+  :is(.drawers > .pull-tab__item, .live) {
+    /* Half more color at yellow (95°), half less at blue, across the wheel. */
+    --drawer: oklch(from var(--hue) var(--drawer-light) calc(var(--drawer-color) * (1 + 0.5 * cos((h - 95) * 1deg))) h);
+    --drawer-deep: oklch(from var(--hue) calc(var(--drawer-light) - 0.07) calc(var(--drawer-color) * 1.7 * (1 + 0.5 * cos((h - 95) * 1deg))) h);
+  }
+}
+
+/* An icon's box. Its size comes from where it sits. */
+.ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,26 @@
+---
+// Goes first in the page, before anything is painted: the opening's styles, and the state it
+// starts from (`opening` on <html>). Without a script, with less motion, coming back from
+// another page or part-way down, the class isn't there and the page is simply at rest.
+import css from './orbit/opening.css?inline'
+---
+
+<style is:inline set:html={css} />
+<script is:inline>
+  (function (root) {
+    const how = performance.getEntriesByType('navigation')[0]?.type
+    const inside = how !== 'reload' && document.referrer.startsWith(location.origin + '/')
+    if (inside || how === 'back_forward' || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    root.classList.add('opening')
+    // Too late, or somebody is already using the page: no opening. Out of sight, time doesn't count.
+    const events = new AbortController()
+    let limit
+    const stop = () => { clearTimeout(limit); events.abort() }
+    const awake = () => { stop(); root.classList.remove('opening') }
+    const count = () => { clearTimeout(limit); if (!document.hidden) limit = setTimeout(awake, 1600) }
+    for (const ask of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide']) addEventListener(ask, awake, { passive: true, signal: events.signal })
+    document.addEventListener('visibilitychange', count, { signal: events.signal })
+    count()
+    window.openingStarts = stop
+  })(document.documentElement)
+</script>

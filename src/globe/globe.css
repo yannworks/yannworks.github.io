@@ -1,0 +1,121 @@
+/* The desk globe: a blue ball, paper land, a brass ring, cast iron. The sheet is anatomy's.
+   Strokes don't scale with the drawing: they're real pixels at every size. */
+.globe-figure {
+  --globe-sea: #225df7;
+  --globe-home: #f14335;
+  --anatomy-paper: #ffd05c;
+  --anatomy-hi: var(--ink, #21201c);
+  --anatomy-mid: #85837b;
+  --anatomy-lo: #b0aea6;
+  --anatomy-faint: #d2d0c9;
+  --anatomy-dot: var(--ink, #21201c);
+  --anatomy-top: #ffdc85;
+  --anatomy-shade-0: #dd9f14;
+  --anatomy-shade-1: #efb42c;
+  --anatomy-shade-2: #ffc847;
+  --anatomy-shade-3: #ffe29a;
+  --anatomy-weight: 0.8px;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.globe-figure :is(path, circle) { vector-effect: non-scaling-stroke }
+
+/* The part of anatomy's sheet that this figure uses. */
+.globe-figure .iso-fill { fill: var(--anatomy-paper) }
+.globe-figure .iso-top { fill: var(--anatomy-top) }
+.globe-figure [data-shade='0'] { fill: var(--anatomy-shade-0) }
+.globe-figure [data-shade='1'] { fill: var(--anatomy-shade-1) }
+.globe-figure [data-shade='2'] { fill: var(--anatomy-shade-2) }
+.globe-figure [data-shade='3'] { fill: var(--anatomy-shade-3) }
+.globe-figure .iso-line {
+  fill: none;
+  stroke: var(--anatomy-lo);
+  stroke-width: var(--anatomy-weight);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.globe-figure .iso-line:not(.iso-edge) { stroke-width: 0.55px }
+.globe-figure .iso-line[data-tone='hi'] { stroke: var(--anatomy-hi) }
+.globe-figure .iso-line[data-tone='mid'] { stroke: var(--anatomy-mid) }
+.globe-figure .iso-line[data-tone='faint'] { stroke: var(--anatomy-faint) }
+.globe-figure .iso-dots circle { fill: var(--anatomy-dot) }
+.globe-figure .iso-dots[data-tone='mid'] circle { opacity: 0.45 }
+.globe-figure .iso-face-text {
+  fill: var(--anatomy-hi);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+.globe-figure .iso-halo { fill: #57554c; opacity: 0.28; filter: blur(9px) }
+
+/* Base, column and arm are cast iron, in the page's ink. */
+.globe-figure .iron {
+  --anatomy-paper: #2a2924;
+  --anatomy-top: #403e37;
+  --anatomy-shade-0: #1b1a17;
+  --anatomy-shade-1: #21201c;
+  --anatomy-shade-2: #2a2924;
+  --anatomy-shade-3: #36342e;
+  --anatomy-mid: #a5a298;
+  --anatomy-lo: #7b786e;
+  --anatomy-faint: #5d5a51;
+  --anatomy-dot: #fdfdfc;
+}
+
+/* The ball. The skin is what's under the paint: an opening can hide the day to show it. */
+.globe-skin { fill: #fff }
+.globe-day { fill: var(--globe-sea) }
+.globe-dusk { fill: rgb(8 16 84 / 0.1) }
+.globe-night { fill: rgb(8 16 84 / 0.16) }
+.globe-shade { fill: url(#globe-light); opacity: 0.1 }
+.globe-land, .globe-start { fill: var(--paper, #fdfdfc) }
+.globe-france {
+  fill: var(--globe-home);
+  stroke: var(--paper, #fdfdfc);
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+}
+
+/* The far side of the world. An opening that starts there makes it visible, and hides the land. */
+.globe-start { visibility: hidden }
+
+/* Only the ball takes a hand. A finger that goes up or down still scrolls the page. */
+.globe-figure { pointer-events: none; touch-action: pan-y pinch-zoom }
+.globe-figure[data-live] .globe-ball { pointer-events: auto; cursor: grab }
+.globe-figure[data-held], .globe-figure[data-held] .globe-ball { cursor: grabbing }
+
+/* Arrows turn it. A ring for the keyboard, none for the mouse. */
+.globe-figure:focus { outline: none }
+.globe-figure:focus-visible { outline: 2px solid var(--link, #21201c); outline-offset: -8px; border-radius: 4px }
+
+/* The tower on France. The holes in the ironwork show the ball through the legs. */
+.globe-tower {
+  pointer-events: none;
+  --iron-top: #ff8d7a;
+  --iron-lit: #f9584a;
+  --iron-side: #dd3529;
+  --iron-dark: #ab221a;
+}
+.globe-figure[data-live] .globe-tower { pointer-events: auto; cursor: grab }
+.globe-tower path { stroke: var(--anatomy-hi); stroke-width: 0.7px; stroke-linejoin: round; stroke-linecap: round }
+.globe-tower :is(.tower-top, .tower-iron-top) { fill: var(--iron-top) }
+.globe-tower :is(.tower-lit, .tower-iron-lit) { fill: var(--iron-lit) }
+.globe-tower :is(.tower-side, .tower-iron-side) { fill: var(--iron-side) }
+.globe-tower :is(.tower-dark, .tower-iron-dark) { fill: var(--iron-dark) }
+.globe-tower [class^="tower-iron"] { fill-rule: evenodd; stroke-width: 0.36px }
+.globe-tower .tower-stone { fill: #c4b8a5 }
+.globe-tower .tower-coping { fill: #fff3dc }
+.globe-tower .tower-rail { fill: none; stroke-width: 0.65px }
+.globe-tower .tower-seam { fill: none; stroke: #813126; stroke-width: 0.45px }
+.globe-tower .tower-window { fill: none; stroke: #fff3dc; stroke-width: 1px }
+.globe-tower .tower-tip { fill: none; stroke-width: 1.2px }
+@media (max-width: 600px) {
+  .globe-tower path { stroke-width: 0.5px }
+  .globe-tower [class^="tower-iron"] { stroke-width: 0.23px }
+  .globe-tower .tower-seam { display: none }
+  .globe-tower .tower-window, .globe-tower .tower-rail { stroke-width: 0.46px }
+  .globe-tower .tower-tip { stroke-width: 0.85px }
+}

@@ -1,0 +1,39 @@
+/* How things show up, everywhere on the site: a thing fades in and comes a few pixels from where it
+   belongs, once, in a third of a second. The text from under, a drawer's content from its row.
+   It moves with `translate`, so the thing's own transform is left alone.
+   Nothing here without a script, with less motion, or when somebody comes back to a page:
+   `fresh` is put on <html> by Base.astro, `data-wait` and `data-in` by enter.ts. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: var(--from, 0 12px);
+  }
+}
+
+/* It waits under the window for somebody to scroll down to it. */
+[data-wait] {
+  opacity: 0;
+}
+
+@media print {
+  [data-wait] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wait] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-in] {
+    animation: enter var(--enter) calc(var(--turn, 0) * var(--apart)) backwards;
+  }
+
+  /* After a jump: enter.ts. */
+  [data-in='now'] {
+    animation: enter var(--answer) backwards;
+  }
+}

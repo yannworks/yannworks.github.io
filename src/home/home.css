@@ -1,0 +1,216 @@
+section {
+  margin-top: var(--gap-section);
+  scroll-margin-top: var(--gap-block);
+}
+
+/* The list ends with the long line of the introduction. Keep the same edge
+   for the blog arrow, and the same room whether a drawer is shut or open. */
+.home :is(#experiments, #blog) {
+  max-inline-size: var(--read);
+}
+
+h2 {
+  margin-bottom: var(--gap-row);
+  font: var(--text-heading);
+  letter-spacing: var(--track-heading);
+}
+
+/* A row: a sign, a name, what it's about. Each has its own place, the same from row to row and in the
+   blog's rows (blog/posts.css), so the eye goes straight down. Only the rules and the drawers' paper
+   go past the text. */
+.pull-tab.drawers {
+  --pull-tab-font: 1rem;
+  --pull-tab-pad: var(--gap-row);
+  --pull-tab-line: var(--line);
+  width: auto;
+  margin-inline: calc(-1 * var(--bleed));
+}
+
+/* The air above a row that the page comes back up to (glide.ts): its title and a bit more. */
+.drawers > .pull-tab__item {
+  scroll-margin-top: calc(var(--gap-section) + var(--gap-block));
+}
+
+.drawers .pull-tab__trigger {
+  padding-inline: var(--bleed) calc(var(--bleed) + var(--thumb));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-row);
+}
+
+.row .ico {
+  flex: none;
+  width: var(--sign);
+  height: var(--sign);
+}
+
+.row__words {
+  display: grid;
+  flex: 1;
+  /* Five columns for the name, seven for the longer hint and the open row's code link. */
+  grid-template-columns: 5fr 7fr;
+  font: var(--text-name);
+}
+
+.row__words > .muted {
+  font: var(--text-body);
+}
+
+/* The whole row takes the focus, so its icon moves with it too. */
+.pull-tab__trigger:focus-visible .r3-piece {
+  transform: none;
+}
+
+.pull-tab__trigger:focus-visible .r3-slot {
+  opacity: 0;
+}
+
+.drawers > .pull-tab__item > .pull-tab__panel > .pull-tab__drawer {
+  position: relative;
+  padding: 0;
+  background: var(--drawer);
+}
+
+/* The handle and the paper belong to the drawer (pull-tab/PullTab.css); its hue comes from the row's sign. */
+.drawers > .pull-tab__item {
+  --pull-tab-paper: var(--drawer);
+  --pull-tab-edge: var(--drawer-deep);
+  --pull-tab-ring: var(--paper);
+  --pull-tab-chevron: color-mix(in oklab, var(--hue) 35%, var(--ink));
+}
+
+.drawers .pull-tab__front:has(> .pull-tab__heading > :active) {
+  --pull-tab-ring: var(--sheet-held);
+}
+
+.drawers > .pull-tab__item > .pull-tab__front > .pull-tab__tab {
+  right: var(--bleed);
+  width: var(--thumb);
+}
+
+.drawers .pull-tab__aside {
+  right: calc(var(--bleed) + var(--thumb));
+}
+
+/* Closed before the script arrives too. Then the script sets every height, and it needs the real one
+   of a drawer that starts to close. */
+.pull-tab__item[data-state='closed'] .pull-tab__panel:not([style]) {
+  height: 0;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-touching);
+  min-height: var(--thumb);
+  padding-inline: var(--gap-beside);
+  font: var(--text-note-link);
+  color: var(--ink);
+}
+
+/* It leaves the site: this arrow is mark enough, in the color of the others. */
+.arrow {
+  flex: none;
+  color: var(--link);
+}
+
+/* No room for two things on a line: what it's about goes under the name. */
+@media (max-width: 599px) {
+  .row__words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row__words > .muted {
+    font: var(--text-note);
+  }
+}
+
+/* On the narrowest phones « code » would touch what the row is about: it goes up beside the name. */
+@media (max-width: 359px) {
+  .drawers .pull-tab__aside {
+    translate: 0 -10px;
+  }
+}
+
+/* A phone at 200%, or a very big text. What a row is about takes the whole width under its name, « code » stands
+   at the end of it, and the handle stays beside the name. */
+@media (max-width: 279px) {
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--gap-touching) var(--gap-row);
+  }
+
+  .row__words {
+    display: contents;
+  }
+
+  .row__words > .muted {
+    grid-column: 1 / -1;
+    /* The room of « code ». */
+    margin-inline-end: var(--gap-edge);
+  }
+
+  .drawers > .pull-tab__item > .pull-tab__front > .pull-tab__tab {
+    bottom: auto;
+    height: calc(var(--sign) + 2 * var(--gap-row));
+  }
+
+  .drawers .pull-tab__aside {
+    inset: auto var(--bleed) 0 auto;
+    translate: none;
+  }
+}
+
+/* The bottom of the globe is only its foot. The byline can use the space beside it. */
+@media (min-width: 312px) and (max-width: 359px) {
+  .intro header {
+    margin-inline-end: calc(-1 * var(--gap-break));
+  }
+}
+
+/* Narrower than his name and the globe together: one under the other. */
+@media (max-width: 311px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro .globe {
+    grid-area: 2 / 1;
+    justify-self: center;
+    margin: var(--gap-block) var(--gap-edge) 0 0;
+  }
+}
+
+@media (max-width: 255px) {
+  .lead .bit {
+    white-space: normal;
+  }
+}
+
+/* The sign takes the room of a long name. */
+@media (max-width: 179px) {
+  .row .ico {
+    display: none;
+  }
+}
+
+/* Without a script a drawer can't open. A row still leads to its code, and one that has none isn't there. */
+@media (scripting: none) {
+  .drawers > .pull-tab__item[data-state='closed']:not(:has(.pull-tab__aside)) {
+    display: none;
+  }
+
+  /* So there's nothing to count on the globe. */
+  .places [data-to='experiments'] .places__leads {
+    display: none !important;
+  }
+
+  .drawers .pull-tab__aside {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}

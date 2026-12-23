@@ -1,0 +1,239 @@
+.tape-measure {
+  /* The case, then the blade: lit side, face, shade. */
+  --tape-measure-soft: #ffab91;
+  --tape-measure-body: #ff5638;
+  --tape-measure-deep: #df301e;
+  --tape-measure-blade-lit: #ffe16a;
+  --tape-measure-blade: #ffbd0b;
+  --tape-measure-blade-shade: #f47a00;
+  --tape-measure-iron: #2b2a26;
+  --tape-measure-iron-lit: #6f6d66;
+  --tape-measure-ink: #21201c;
+  --tape-measure-paper: #fdfdfc;
+
+  position: relative;
+  width: 100%;
+  /* On a big screen the page inside is bigger too: the drawer grows, and ends after the same line.
+     This is lay() in TapeMeasure.tsx, before any script. */
+  height: 0;
+  padding-bottom: max(330px, 35.1%);
+  overflow: hidden;
+  color: var(--tape-measure-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tape-measure > * {
+  position: absolute;
+}
+
+/* On a phone the case lies on top of the page, and the drawer ends after its introduction. Both get
+   bigger with the room: this is lay() in TapeMeasure.tsx, before any script. */
+@media (max-width: 579px) {
+  .tape-measure {
+    padding-bottom: min(65.625% + 81.9px, 90.3125% - 7.1px);
+  }
+}
+
+/* Pencil lines */
+
+.tape-measure__line {
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid color-mix(in oklab, var(--tape-measure-body) 42%, transparent);
+}
+
+.tape-measure__line > span {
+  position: absolute;
+  top: 36px;
+  left: 7px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1;
+  color: color-mix(in oklab, var(--tape-measure-body) 55%, var(--tape-measure-ink));
+}
+
+.tape-measure__line[data-left] > span {
+  left: auto;
+  right: 7px;
+}
+
+/* The page: a sheet under the blade, going on past the bottom of the drawer. */
+
+.tape-measure__page {
+  bottom: 0;
+  overflow: hidden;
+  contain: strict;
+  background: var(--tape-measure-paper);
+}
+
+.tape-measure__page > iframe {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--move);
+}
+
+.tape-measure__page > iframe[data-ready] {
+  opacity: 1;
+}
+
+/* The blade */
+
+.tape-measure__tape {
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tape-measure__solid { fill: var(--tape-measure-blade); }
+.tape-measure__lit { fill: var(--tape-measure-blade-lit); }
+.tape-measure__shade { fill: var(--tape-measure-blade-shade); }
+
+.tape-measure__ticks {
+  fill: none;
+  stroke: var(--tape-measure-ink);
+  stroke-width: 1;
+}
+
+.tape-measure__tape text {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  fill: var(--tape-measure-ink);
+}
+
+.tape-measure__tape [data-stop] rect { fill: var(--tape-measure-deep); }
+.tape-measure__tape [data-stop] text { fill: #fff; }
+
+.tape-measure[data-small] .tape-measure__tape text {
+  font-size: 9px;
+}
+
+.tape-measure__iron { fill: var(--tape-measure-iron); }
+.tape-measure__iron-lit { fill: var(--tape-measure-iron-lit); }
+.tape-measure__rivet { fill: var(--tape-measure-blade-lit); }
+
+.tape-measure__hook {
+  transition: transform var(--answer);
+}
+
+/* Where a hand can take it: the hook with the edge of the page under it, and the blade. */
+
+.tape-measure__track,
+.tape-measure__handle {
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tape-measure__track {
+  right: 0;
+}
+
+.tape-measure__handle {
+  left: -24px;
+  width: 48px;
+  outline: none;
+}
+
+.tape-measure[data-mode='held'] :is(.tape-measure__track, .tape-measure__handle) {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tape-measure[data-mode='still']:has(.tape-measure__handle:hover, .tape-measure__track:hover) .tape-measure__hook {
+    transform: translateX(4px);
+  }
+}
+
+/* The case */
+
+.tape-measure__case {
+  padding: 0;
+  border: 0;
+  border-radius: 44% 4% 4% 44%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: 20% 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tape-measure__case:focus-visible {
+  outline: 2px solid var(--tape-measure-ink);
+  outline-offset: 4px;
+}
+
+.tape-measure__case svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform var(--answer);
+}
+
+.tape-measure__case:active svg {
+  transform: scale(0.97);
+  transition: transform var(--press);
+}
+
+.tape-measure__body { fill: var(--tape-measure-body); }
+.tape-measure__soft { fill: var(--tape-measure-soft); }
+.tape-measure__deep { fill: var(--tape-measure-deep); }
+.tape-measure__label { fill: var(--tape-measure-paper); }
+
+.tape-measure__digits {
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  fill: var(--tape-measure-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.tape-measure__word {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: #625f59;
+}
+
+/* The lock: down while the tape holds, up while it runs. */
+.tape-measure__lock {
+  transform: translateY(2px);
+  transition: transform var(--answer);
+}
+
+.tape-measure:is([data-mode='held'], [data-mode='home'], [data-mode='glide']) .tape-measure__lock,
+.tape-measure__case:active .tape-measure__lock {
+  transform: translateY(-3px);
+}
+
+.tape-measure__news {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-measure :is(iframe, svg, .tape-measure__hook, .tape-measure__lock) {
+    transition: none;
+  }
+
+  .tape-measure .tape-measure__case:active svg,
+  .tape-measure .tape-measure__hook {
+    transform: none;
+  }
+
+  .tape-measure__case:active .tape-measure__body {
+    fill: var(--tape-measure-deep);
+  }
+}

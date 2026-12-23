@@ -1,0 +1,189 @@
+.gem-clip {
+  --gem-clip-bg: var(--paper);
+  --gem-clip-line: var(--line);
+  --gem-clip-wire: var(--muted);
+  --clip-height: 2.5em;
+  --clip-right: var(--gap-edge);
+  --clip-edge: calc(var(--clip-height) * 0.62);
+
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 34em);
+  padding-top: var(--clip-edge);
+  color: var(--ink);
+  font: var(--text-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gem-clip[data-size='sm'] {
+  font: var(--text-note);
+}
+
+.gem-clip[data-size='lg'] {
+  font: var(--text-read);
+}
+
+.gem-clip[data-disabled] {
+  opacity: 0.5;
+}
+
+/* A keyboard copy shows its result at once. */
+.gem-clip[data-instant] * {
+  transition: none !important;
+}
+
+.gem-clip__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gem-clip__block {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  /* At full grip 72% of the wire is over the sheet, even on a single line. */
+  min-height: calc(var(--clip-height) * 0.72 + var(--gap-beside));
+  padding: var(--gap-edge);
+  padding-right: calc(var(--clip-right) + var(--clip-height) * 0.4 + var(--gap-edge));
+  border-radius: var(--corner);
+  background: var(--gem-clip-bg);
+  box-shadow: inset 0 0 0 1px var(--gem-clip-line);
+  display: grid;
+  align-items: center;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gem-clip__block code {
+  font: 0.9em/1.6 var(--font-code);
+}
+
+.gem-clip__clip {
+  position: absolute;
+  top: 0;
+  right: var(--clip-right);
+  display: block;
+  --side: max(var(--gap-edge), (var(--thumb) - var(--clip-height) * 0.4) / 2);
+  margin: calc(-1 * var(--gap-touching)) calc(-1 * var(--side));
+  padding: var(--gap-touching) var(--side);
+  padding-bottom: calc(var(--clip-height) * 0.34 + var(--gap-touching));
+  border: 0;
+  border-radius: var(--corner-small);
+  background: none;
+  color: var(--gem-clip-wire);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color var(--answer),
+    transform var(--answer);
+}
+
+.gem-clip__clip:disabled {
+  cursor: default;
+}
+
+.gem-clip__clip:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.gem-clip__clip--back {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gem-clip__clip--front {
+  z-index: 2;
+}
+
+.gem-clip:not([data-status='idle']) .gem-clip__clip {
+  color: var(--ink);
+}
+
+/* Its own font size is the clip's height, so the spring can move it in clip heights. */
+.gem-clip__clip-body {
+  display: block;
+  font-size: var(--clip-height);
+  line-height: 0;
+}
+
+.gem-clip__clip-body svg {
+  display: block;
+  width: 0.4em;
+  height: 1em;
+  stroke-width: 1.5px;
+  overflow: visible;
+}
+
+.gem-clip[data-size='lg'] .gem-clip__clip-body svg {
+  stroke-width: 1.75px;
+}
+
+.stage__clip .gem-clip__clip-body svg {
+  stroke-width: 0.035em;
+}
+
+/* Pressing pushes it toward the block, the way it is about to go. */
+.gem-clip:has(.gem-clip__clip--front:active:not(:disabled, :focus-visible)) .gem-clip__clip {
+  transform: translateY(0.18em);
+}
+
+/* The note sits right beside the clip, on the edge it grips, and arrives once the clip is on. */
+.gem-clip__note {
+  position: absolute;
+  top: calc(var(--clip-edge) - var(--gap-block));
+  right: calc(var(--clip-right) + var(--clip-height) * 0.4 + var(--gap-edge));
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(0.25em);
+  transition:
+    opacity 120ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.gem-clip__note span {
+  font: var(--text-note);
+}
+
+.gem-clip:not([data-status='idle']) .gem-clip__note {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 180ms ease 140ms,
+    transform 220ms var(--ease-out) 140ms;
+}
+
+/* Touch fires false hovers on tap, so hover only exists with a real pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .gem-clip__clip--front:hover:not(:disabled) {
+    color: var(--ink);
+  }
+}
+
+/* Hinting the grip on hover moves the clip, so it stays out of the reduced-motion case. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gem-clip[data-status='idle']:has(.gem-clip__clip--front:hover:not(:disabled):not(:active)) .gem-clip__clip {
+    transform: translateY(0.1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem-clip:has(.gem-clip__clip--front:active:not(:disabled, :focus-visible)) .gem-clip__clip,
+  .gem-clip__note,
+  .gem-clip:not([data-status='idle']) .gem-clip__note {
+    transform: none;
+  }
+
+  .gem-clip:not([data-status='idle']) .gem-clip__note {
+    transition: opacity 180ms ease;
+  }
+}

@@ -1,0 +1,6 @@
+---
+// The text of a post, with what has to stay together held together (glue.ts).
+import { glueHtml } from './glue'
+---
+
+<Fragment set:html={glueHtml(await Astro.slots.render('default'))} />

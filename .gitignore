@@ -1,0 +1,28 @@
+# This repository becomes public when the site is published (GitHub Pages
+# on a free account needs a public repository), so everything committed here
+# is published. Private working files stay local: brief, state, plan,
+# feedback, agentation data, Claude settings and skills, blog drafts.
+
+# Private project files
+BRIEF.md
+STATE.md
+PLAN.md
+.claude/
+.mcp.json
+.local/
+drafts/
+.agentation/
+
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
+
+# Environment and system files
+.env
+.env.*
+.DS_Store
+*.log
+
+# Blog drafts and their pictures stay on this computer
+src/content/blog/draft-*

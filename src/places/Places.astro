@@ -1,0 +1,42 @@
+---
+// The globe with the four things standing on it, and the four links that lie over them. All of it is in the
+// page before any script: places.ts only makes it move.
+import svg from '../globe/globe.svg.html?raw'
+import '../globe/globe.css'
+import './places.css'
+import { SITE } from '../site'
+import { experiments } from '../data/experiments'
+import { dressed, spots } from './ground.js'
+
+interface Props {
+  /** How many posts the page lists. Without any, there's no pencil. */
+  posts: number
+}
+const { posts } = Astro.props
+// What each one is, in the page's order. `leads` says what a press does.
+const links = [
+  { name: 'experiments', href: '#experiments', leads: `${experiments.length} to play with` },
+  { name: 'blog', href: '#blog', leads: `${posts} post${posts > 1 ? 's' : ''}` },
+  { name: 'github', href: SITE.github, leads: 'my code ↗', out: true },
+  { name: 'x', href: SITE.x, leads: 'my dms ↗', out: true },
+].filter(({ name }) => name !== 'blog' || posts > 0)
+const at = spots()
+const place = (name: string) => {
+  const { mid, end, dir } = at[name]
+  return { '--x': mid[0].toFixed(1), '--y': mid[1].toFixed(1), '--ex': end[0].toFixed(1), '--ey': end[1].toFixed(1), '--dx': dir[0].toFixed(3), '--dy': dir[1].toFixed(3) }
+}
+---
+
+{/* The rail it stands on: beside the list, the globe stays at hand while the page scrolls (home/intro.css). */}
+<div class="rail">
+<div class="globe">
+  <Fragment set:html={dressed(svg, links.map(({ name }) => name))} />
+  <nav class="places" aria-label="on the globe">
+    {links.map(({ name, href, leads, out }) => (
+      <a href={href} data-to={name} draggable="false" style={place(name)} {...(out && { target: '_blank', rel: 'noopener noreferrer' })}>
+        <span class="places__label"><span class="places__name">{name}</span><span class="places__leads">{leads}</span>{out && <span class="places__said">, opens a new tab</span>}</span>
+      </a>
+    ))}
+  </nav>
+</div>
+</div>

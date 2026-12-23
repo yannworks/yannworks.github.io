@@ -1,0 +1,56 @@
+---
+// Every page of the site: metadata, the font and the styles every page shares.
+import { SITE } from '../site'
+import flight from '../flight.js?raw'
+import font from '../fonts/instrument-sans.woff2?url'
+import '../scale.css'
+import '../base.css'
+import '../motion.css'
+import '../enter.css'
+
+interface Props {
+  title: string
+  description: string
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean
+  /** Open Graph type: `article` for a post. */
+  type?: 'website' | 'article'
+}
+const { title, description, noindex = false, type = 'website' } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site)
+const image = new URL('/og.png', Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fdfdfc" />
+    <script is:inline set:html={flight} />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="license" href="/licenses.txt" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="the word yann, its last leg fallen out of its place, five small icons, and a blue desk globe with france in red, a flask, a crane, a mailbox and a pencil standing on it" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.handle} />
+    <meta name="twitter:creator" content={SITE.handle} />
+    <meta name="twitter:image" content={image} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

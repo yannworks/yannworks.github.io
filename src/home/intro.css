@@ -1,0 +1,273 @@
+/* The introduction: the text on the left, the globe beside it. When there's no room for both,
+   the globe goes up next to the name. */
+.intro {
+  position: relative;
+}
+
+/* The globe's empty corner can pass the edge of a small screen: that's no reason to scroll. */
+html,
+body {
+  overflow-x: clip;
+}
+
+.intro header {
+  font: var(--text-read);
+  padding-top: var(--gap-row);
+}
+
+.intro h1 {
+  margin-bottom: var(--gap-touching);
+  font-size: var(--name-size);
+  font-weight: var(--weight-point);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.intro h1 span {
+  display: inline-block;
+}
+
+/* It goes nowhere, but something happens: dots, where a link has an arrow. Under a hand the eiffel tower
+   rises on the globe (src/openings/index.ts, src/globe). */
+.france {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Easy to touch, without taking more room. */
+.france::before {
+  content: '';
+  position: absolute;
+  inset: 50% -10px auto;
+  height: var(--thumb);
+  translate: 0 -50%;
+}
+
+/* The drawing has air around it: 13% on the left, 14% on the right. --size is the whole drawing,
+   and its ring, not its air, lines up with the edge of the list. */
+.intro .globe {
+  --size: 21.25rem;
+  position: absolute;
+  /* Its ring starts with the name, its foot stands on the last line. */
+  top: var(--gap-break);
+  right: 0;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin-right: calc(var(--size) * -0.136);
+}
+
+.lead {
+  /* A thumb wants 44 px, but one line of the sentence never reaches into the next. */
+  --tap: min(var(--thumb), var(--say-size) * var(--say-leading));
+  margin-top: var(--gap-block);
+  font-size: var(--say-size);
+  line-height: var(--say-leading);
+  letter-spacing: var(--track-big);
+}
+
+.line {
+  display: block;
+}
+
+/* What stays together at the end of a line. */
+.bit,
+.key {
+  white-space: nowrap;
+}
+
+.key {
+  font-weight: var(--weight-point);
+}
+
+.key .ico {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.28em;
+  vertical-align: -0.2em;
+}
+
+.key.mark .ico {
+  margin-inline: 1px;
+}
+
+/* The comma and the periods all stand at the same distance from what they touch. The bottom layer
+   of a model is short on its right side, so its period comes nearer. */
+.key[data-icon='websites'] .ico,
+.key[data-icon='ai'] .ico,
+.key[data-icon='x'] .ico {
+  margin-right: 0.07em;
+}
+
+.key .ico:has(.i-layer) {
+  margin-right: -0.05em !important;
+}
+
+/* The piece of a prompt doesn't reach the edge of its square. */
+.key .ico:has(.i-caret) {
+  margin-right: 0 !important;
+}
+
+/* Give the focus ring one rectangle. */
+.lead a {
+  display: inline-block;
+  position: relative;
+  line-height: normal;
+  margin-inline: calc(var(--gap-touching) / 2);
+}
+
+/* Its period stands as near as the others. Only the focus ring pushes it away. */
+.lead a[data-icon='x'] {
+  margin-inline-end: 0;
+}
+
+.lead a[data-icon='x']:focus-visible {
+  margin-inline-end: var(--gap-touching);
+}
+
+/* During the opening the arrow waits for the icon to land. */
+:is(.opening, .flying) .mark:not(:has(.ico.in))::after {
+  opacity: 0;
+}
+
+/* A mark is small, a thumb isn't. */
+.lead .snooze-button {
+  position: relative;
+}
+
+.lead a::before,
+.lead .snooze-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--thumb));
+  height: var(--tap);
+  translate: -50% -50%;
+}
+
+.lead .snooze-button {
+  --snooze-button-h: 2.25rem;
+  margin-inline: 2px;
+  font-size: 1rem;
+  letter-spacing: 0;
+  vertical-align: 0.08em;
+}
+
+/* On a phone and a small window the globe is a part of the introduction, and leaves with it. */
+.rail {
+  display: contents;
+}
+
+/* Where there's a column free beside the list, the globe stays in it: the way to everything is always at hand.
+   It keeps the very place it has at the top of the page, so it doesn't move by a pixel, and stops where the list does.
+   Narrower, it would stand on the handles of the drawers; lower, it wouldn't fit. */
+@media (min-width: 1101px) and (min-height: 500px) {
+  .home {
+    position: relative;
+  }
+
+  .intro {
+    position: static;
+  }
+
+  .rail {
+    display: block;
+    position: absolute;
+    inset: calc(var(--page-top) + var(--gap-break)) 0 var(--gap-section) auto;
+    pointer-events: none;
+  }
+
+  .intro .globe {
+    position: sticky;
+    top: calc(var(--page-top) + var(--gap-break));
+  }
+}
+
+/* The name of the pencil stands between the globe and the edge of the window. */
+@media (max-width: 1100px) {
+  .intro .globe {
+    margin-right: calc(var(--size) * -0.136 + var(--gap-section) + var(--gap-touching));
+  }
+}
+
+@media (max-width: 999px) {
+  /* The name and the globe share the first row. */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .intro header {
+    padding: 0;
+    margin-bottom: var(--gap-beside);
+    font: var(--text-body);
+  }
+
+  .intro .globe {
+    --size: clamp(150px, 48vw, 12rem);
+    position: relative;
+    top: auto;
+    grid-area: 1 / 2;
+    /* Leave room above for the flask and its name when it grows. */
+    margin-top: var(--gap-break);
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+    margin-top: var(--gap-edge);
+  }
+
+  .key .ico {
+    width: clamp(23px, 7.2vw, 28px);
+    height: clamp(23px, 7.2vw, 28px);
+  }
+
+  .lead .snooze-button {
+    --snooze-button-h: clamp(30px, 9.2vw, 36px);
+    font-size: min(4.3vw, 1rem);
+  }
+}
+
+/* One clause fits next to the foot, then two. Reserve those lines below
+   the byline so that the gap above the sentence stays the same as on desktop. */
+@media (min-width: 520px) and (max-width: 999px) {
+  .intro {
+    --lines-beside: 1;
+  }
+
+  .intro header {
+    margin-bottom: calc(var(--gap-block) + var(--lines-beside) * var(--say-size) * var(--say-leading));
+  }
+
+  .intro .globe {
+    --size: clamp(12rem, 30vw, 260px);
+  }
+
+  .lead {
+    margin-top: calc(-1lh * var(--lines-beside));
+  }
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .intro {
+    --lines-beside: 2;
+  }
+}
+
+/* At 960 the whole first line fits beside the globe. */
+@media (min-width: 520px) and (max-width: 959px) {
+  .lead .line:first-child .bit {
+    display: block;
+  }
+}

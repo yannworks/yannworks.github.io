@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro'
+import Back from '../layouts/Back.astro'
+import { Icon } from '../icons/Icon'
+---
+
+<Base title="nothing here · yann" description="there’s no page at this address." noindex>
+  <main class="page hung lost">
+    <button type="button" class="wall" aria-label="put the brick in"><Icon name="unfinished" /></button>
+    <h1>nothing here</h1>
+    <p class="muted">maybe it’s another thing i didn’t finish.</p>
+    <Back />
+  </main>
+  <script>
+    // The loose brick goes in, and comes out again. It never gets finished.
+    import { playIcon } from '../icons/alive'
+    const wall = document.querySelector<HTMLButtonElement>('.wall')!
+    const put = () => playIcon(wall.querySelector('.i-icon'))
+    wall.addEventListener('click', put)
+    // It tries once by itself, so you know it moves.
+    setTimeout(put, 700)
+  </script>
+</Base>
+
+<style>
+  /* It shows up like the rest of the site (src/enter.css). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.fresh) .lost > * {
+      animation: enter var(--enter) calc(var(--turn, 0) * var(--apart)) backwards;
+    }
+  }
+
+  .lost {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100svh;
+  }
+
+  h1 { --turn: 1; }
+  p { --turn: 2; }
+  .lost > :global(.back) {
+    --turn: 3;
+    margin-top: var(--gap-block);
+  }
+
+  h1 {
+    margin-top: var(--gap-edge);
+    font: var(--text-title);
+    letter-spacing: var(--track-big);
+  }
+
+  p {
+    margin-top: var(--gap-beside);
+    font: var(--text-read);
+    text-wrap: balance;
+  }
+
+  /* It's what there is to do here, so it's big. The drawing has some air on its left. */
+  .wall {
+    --wall: clamp(132px, 17vw, 240px);
+    display: block;
+    width: var(--wall);
+    height: var(--wall);
+    position: relative;
+    left: calc(var(--wall) * -0.045);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+</style>

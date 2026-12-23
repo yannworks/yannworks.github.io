@@ -1,0 +1,40 @@
+---
+// The way back, the same on every page that isn't home: a sign, then words on the text's edge.
+import { Icon } from '../icons/Icon'
+
+interface Props {
+  /** The small « yann » becomes the big one of the home page (enter.css). Only one per page can. */
+  flies?: boolean
+  /** Where it goes when there is nothing to go back to. */
+  to?: string
+}
+const { flies = false, to = '/' } = Astro.props
+---
+
+<a class="back" href={to} data-icon="back"><Icon name="back" /><span>back to <span class:list={{ back__name: flies }}>yann</span></span></a>
+
+<script>
+  // Somebody who came from the home page goes back to it: the same scroll, the same drawers. The link alone
+  // opens it again from the top, or at the list of posts for whoever arrived straight on a post.
+  type Entry = { key: string; url: string | null; index: number }
+  const steps = (window as { navigation?: { entries(): Entry[]; currentEntry: Entry | null; traverseTo(key: string): unknown } }).navigation
+  const isHome = (url: string | null) => !!url && new URL(url).origin === location.origin && new URL(url).pathname === '/'
+
+  function goBack() {
+    if (steps?.currentEntry) {
+      const home = steps.entries().slice(0, steps.currentEntry.index).reverse().find((step) => isHome(step.url))
+      if (home) steps.traverseTo(home.key)
+      return !!home
+    }
+    // Safari doesn't tell its steps before version 26: the page we come from is the one before.
+    if (history.length < 2 || !isHome(document.referrer || null)) return false
+    history.back()
+    return true
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.back')) {
+    link.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (goBack()) event.preventDefault()
+    })
+  }
+</script>

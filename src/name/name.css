@@ -1,0 +1,60 @@
+/* 1000 units of the drawing are the h1's font size, so it keeps the size the word had. */
+/* Coming from a post, the big name grows out of the small one (enter.css). */
+.name {
+  position: relative;
+  view-transition-name: yann;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.name-svg {
+  display: inline-block;
+  width: 2.38em;
+  height: 0.76em;
+  vertical-align: -0.22em;
+  overflow: visible;
+  fill: currentColor;
+}
+
+/* The same coral as france on the globe. It leans on its left corner, on the floor. */
+.name-leg {
+  fill: #ff5638;
+  transform-origin: 403px -288px;
+  transform: translate(36px, 16px) rotate(-34deg);
+  transition: fill var(--press);
+}
+
+/* The place it left, in dashes like the ones of the icons. */
+.name-place {
+  fill: none;
+  stroke: #ff5638;
+  stroke-width: 23;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 39 52;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .name-place {
+    stroke-width: 32;
+  }
+}
+
+/* Before the opening the name is whole. */
+.opening .name-leg:not([style]) {
+  fill: currentColor;
+  transform: none;
+}
+
+.opening .name-place:not([style]) {
+  opacity: 0;
+}
+
+.name-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-weight: inherit;
+}

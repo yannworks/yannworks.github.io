@@ -1,0 +1,515 @@
+/* A post. Its edges are the home page's (base.css, .hung): the signs on the edge of the page, and the
+   title, the text and the things that prove it where the names start. */
+.post > header,
+.post > footer,
+.prose > * {
+  max-width: var(--read);
+}
+
+/* Two widths. What's read keeps its 60 to 75 letters a line. What proves it (a picture, a table, a pair, a
+   block to copy) goes to the right edge of the page, where the rows of the home page end. */
+@media (min-width: 1000px) {
+  .prose > :is(table, pre, .piece, .clipped) {
+    max-width: none;
+  }
+
+  /* Its paper got wider, so does the drawing on it. */
+  .prose .side__paper svg {
+    width: 8rem;
+  }
+}
+
+/* The start */
+
+/* A post you open: its title first, then the rest, almost together (enter.css). The sign that flew
+   here from its row doesn't come in twice. Lower down only the pieces come in (enter.ts): text that
+   moves while somebody reads is in the way. */
+@media (prefers-reduced-motion: no-preference) {
+  .fresh .post header > *,
+  .fresh .prose {
+    animation: enter var(--enter) calc(var(--turn, 0) * var(--apart)) backwards;
+  }
+
+  .fresh .post__line { --turn: 1; }
+  .fresh .post__facts { --turn: 2; }
+  .fresh .prose { --turn: 3; }
+  .fresh.flown .post__sign { animation: none; }
+}
+
+.post header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--gap-row);
+  margin-block: var(--gap-block) var(--gap-break);
+}
+
+/* Exactly the size it has in its row: that's the box that flies. On a phone it stands by the date. */
+.post__sign,
+.post__sign .ico {
+  display: block;
+  width: var(--sign);
+  height: var(--sign);
+}
+
+.post__sign {
+  grid-area: 3 / 1;
+  margin-top: var(--gap-row);
+}
+
+.post h1 {
+  grid-area: 1 / 1 / auto / span 2;
+  font: var(--text-title);
+  letter-spacing: var(--track-big);
+  text-wrap: balance;
+}
+
+.post__line {
+  grid-area: 2 / 1 / auto / span 2;
+  margin-top: var(--gap-beside);
+  font: var(--text-read);
+  text-wrap: pretty;
+}
+
+.post__facts {
+  grid-area: 3 / 2;
+  display: flex;
+  margin-top: var(--gap-row);
+  font: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 760px) {
+  .post header {
+    display: block;
+    position: relative;
+    margin-top: var(--gap-section);
+  }
+
+  .post__sign {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--col-name));
+    margin: var(--gap-touching) 0 0;
+  }
+}
+
+.post__facts > * + *::before {
+  content: '·';
+  margin-inline: var(--gap-beside);
+}
+
+/* The text */
+
+.prose {
+  font: var(--text-read);
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: var(--gap-block);
+}
+
+.prose p,
+.prose li {
+  text-wrap: pretty;
+}
+
+/* Safari's `pretty` keeps every line well short of the edge, and here the edge shows: tables, pictures. */
+@supports (font: -apple-system-body) {
+  .prose :is(p, li) {
+    text-wrap: wrap;
+  }
+}
+
+/* A title belongs to what follows it. */
+.prose :is(h2, h3) {
+  letter-spacing: var(--track-heading);
+  text-wrap: balance;
+  scroll-margin-top: var(--gap-break);
+}
+
+.prose h2 {
+  margin-top: var(--gap-section);
+  font: var(--text-heading);
+}
+
+.prose h3 {
+  margin-top: var(--gap-break);
+  font: var(--text-part);
+}
+
+.prose :is(h2, h3) + * {
+  margin-top: var(--gap-row);
+}
+
+.prose strong {
+  font-weight: var(--weight-point);
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: var(--gap-block);
+}
+
+.prose li + li {
+  margin-top: var(--gap-beside);
+}
+
+.prose li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What somebody said: the size of the text, set in from it. */
+.prose blockquote {
+  margin-inline: var(--gap-block) 0;
+}
+
+.prose blockquote > p:first-child::before {
+  content: '«\a0';
+  margin-inline-start: -0.8em;
+  color: var(--muted);
+}
+
+.prose blockquote > p:last-child::after {
+  content: '\a0»';
+  color: var(--muted);
+}
+
+.prose hr {
+  margin-block: var(--gap-section);
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose :is(code, pre) {
+  letter-spacing: 0;
+}
+
+.prose code {
+  font: var(--text-code);
+}
+
+.prose :not(pre) > code {
+  padding: 0.125rem var(--gap-touching);
+  border-radius: var(--corner-small);
+  background: var(--sheet-held);
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  margin: 0;
+  padding: var(--gap-edge);
+  overflow-x: auto;
+  border-radius: var(--corner);
+  background: var(--sheet) !important;
+  color: var(--ink) !important;
+  tab-size: 2;
+}
+
+/* A block of its own, so its lines have the height of its small letters. */
+.prose pre code {
+  display: block;
+}
+
+/* The paper clip stands above the block, and the block is a sheet: both need air (.clipped, below). */
+.prose .clipped {
+  margin-block: var(--gap-break) var(--gap-block);
+}
+
+/* Plain text (a prompt, a piece of a file) is read, so its long lines wrap. Code keeps its shape.
+   Only the first line makes room for the wire of the paper clip. */
+.prose pre:is([data-language='text'], [data-language='plaintext'], [data-language='md'], [data-language='markdown']) {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.prose .clipped pre:is([data-language='text'], [data-language='plaintext'], [data-language='md'], [data-language='markdown']) code::before {
+  content: '';
+  float: inline-end;
+  width: 34px;
+  height: 1lh;
+}
+
+/* A table: hairlines, and what matters is in the last column. The first one is quieter, it says what the
+   others are about. */
+.prose table {
+  width: 100%;
+  margin-block: var(--gap-block);
+  border-spacing: 0;
+  font: var(--text-body);
+}
+
+.prose :is(th, td) {
+  padding: var(--gap-row) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: baseline;
+  text-wrap: pretty;
+}
+
+.prose :is(th, td) + :is(th, td) {
+  padding-inline-start: var(--gap-edge);
+}
+
+.prose th {
+  padding-top: 0;
+  font: var(--text-label);
+}
+
+.prose td:first-child {
+  color: var(--muted);
+}
+
+/* Something he has to write himself. Never leaves this Mac. */
+.yours {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #ffe16a;
+  color: var(--ink);
+}
+
+/* Pieces */
+
+.prose .piece {
+  margin-block: var(--gap-break);
+  margin-inline: 0;
+}
+
+.piece p {
+  font-size: 0;
+}
+
+.piece figcaption {
+  margin-top: var(--gap-beside);
+  font: var(--text-note);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* An experiment, on paper of its own hue like its drawer at home (base.css). */
+.live .stage {
+  border-radius: var(--corner);
+  overflow: clip;
+  background: var(--drawer);
+  font-size: 1rem;
+}
+
+/* The column is narrower than a drawer: the wire stays off the words. */
+.live .stage .stage__clip.gem-clip {
+  font-size: clamp(1rem, 4.6vw, 1.125rem);
+}
+
+/* It fills its room only once it's here. */
+.prose [data-try='tape-measure'] .stage { min-height: 330px; }
+
+/* Without a script there's nothing to try. */
+@media (scripting: none) {
+  .live {
+    display: none;
+  }
+}
+
+/* A pair: the same thing twice, with one difference. Always side by side, on a phone too: that's what
+   makes it a pair. More than two go on under them. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-block) var(--gap-row);
+}
+
+.side {
+  margin: 0;
+}
+
+.side__paper {
+  display: grid;
+  place-items: center;
+  padding-block: var(--gap-break);
+  border-radius: var(--corner);
+  background: var(--sheet);
+}
+
+.pair figcaption {
+  color: var(--ink);
+}
+
+/* An icon is pressed anywhere on its paper. */
+button.side__paper {
+  --icon-paper: var(--sheet);
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--answer), background-color var(--answer);
+}
+
+button.side__paper:active {
+  transform: scale(0.98);
+}
+
+.side__paper svg {
+  width: clamp(4.5rem, 3.5rem + 6vw, 6rem);
+  height: auto;
+}
+
+/* `:where` so that his CSS always wins. */
+:where(.button) {
+  padding: var(--gap-beside) var(--gap-block);
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font: var(--text-name);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The focus ring of the site has small corners: here the button keeps its shape. */
+.side .button:focus-visible {
+  border-radius: 99px;
+}
+
+/* The code of a pair belongs to it. */
+.prose .pair:has(+ :is(pre, .clipped)) {
+  margin-bottom: 0;
+}
+
+.prose .pair + pre {
+  margin-top: var(--gap-edge);
+}
+
+/* Pictures */
+
+.piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--corner);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.piece img[data-lost] {
+  width: 100% !important;
+  aspect-ratio: 16 / 10;
+  padding: var(--gap-block);
+  background: var(--sheet);
+  color: var(--muted);
+  font: var(--text-body);
+}
+
+.picture img {
+  width: auto;
+  max-width: 100%;
+  max-height: 84svh;
+}
+
+.pair img {
+  border-radius: var(--corner-small);
+}
+
+/* Code comes with his paper clip: a press slides it onto the block, and the code is copied. */
+.clipped.gem-clip {
+  --clip-height: var(--thumb);
+  --gem-clip-wire: var(--link);
+  width: auto;
+  padding-top: 0;
+}
+
+/* The wire waits in the space above the code, so the text keeps its rhythm. */
+.clipped > .gem-clip__clip {
+  top: calc(-1 * var(--clip-edge));
+}
+
+.clipped pre {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The word is part of the button, including the gap up to the wire. */
+.clipped .gem-clip__clip--front .gem-clip__note {
+  top: var(--gap-touching);
+  right: 100%;
+  padding-right: var(--gap-touching);
+  line-height: var(--gap-block);
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+}
+
+.clipped:not([data-status='idle']) .gem-clip__note {
+  color: var(--ink);
+}
+
+/* The end: a word, the other posts, then the way back in the place it has at the top. */
+
+.post footer {
+  padding-top: var(--gap-section);
+}
+
+.post footer h2 {
+  margin: var(--gap-section) 0 var(--gap-row);
+  font: var(--text-heading);
+  letter-spacing: var(--track-heading);
+}
+
+/* The other posts are in the same places as at home. */
+@media (min-width: 760px) {
+  .post footer .posts {
+    margin-inline-start: calc(-1 * (var(--col-name) + var(--bleed)));
+  }
+}
+
+.post footer + .back {
+  margin-top: var(--gap-block);
+}
+
+.post__end {
+  font: var(--text-read);
+}
+
+.post__end .mark {
+  position: relative;
+  margin-inline: 1px;
+}
+
+.post__end .mark::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--thumb);
+  height: var(--thumb);
+  translate: -50% -50%;
+}
+
+.post__end .ico {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.24em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.side__paper:hover {
+    --sheet: var(--sheet-held);
+  }
+}
+
+@media (max-width: 599px) {
+  .prose [data-try='tape-measure'] .stage { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.side__paper:active {
+    transform: none;
+  }
+}

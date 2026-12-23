@@ -1,0 +1,100 @@
+/* The colors of the site, one per sign. A drawer takes the hue of its sign (home.css). */
+[data-i-tone='cobalt'] { --i-solid: #4155f8; }
+[data-i-tone='violet'] { --i-solid: #9344f6; }
+[data-i-tone='coral'] { --i-solid: #ff5638; }
+[data-i-tone='jade'] { --i-solid: #00a375; }
+[data-i-tone='gold'] { --i-solid: #ffbd0b; }
+[data-i-tone='ink'] { --i-solid: #21201c; }
+
+/* One ink and a paler one, on paper. Whoever puts a sign on another color says so with --icon-paper. */
+.r3 {
+  --i-paper: var(--icon-paper, #fdfdfc);
+  /* The petals of color bloom are the only sign in four colors. */
+  --r3-violet: #9344f6;
+  --r3-cobalt: #4155f8;
+  --r3-gold: #ffbd0b;
+  /* Where the loose piece lies, away from its place. */
+  --r3-x: 0px;
+  --r3-y: 0px;
+  display: inline-block;
+  color: var(--i-solid);
+  fill: currentColor;
+  overflow: visible;
+  vertical-align: -0.2em;
+}
+
+.r3-paper {
+  fill: var(--i-paper);
+}
+
+.r3-tint {
+  color: color-mix(in srgb, currentColor 55%, var(--i-paper));
+  fill: currentColor;
+}
+
+.r3-slot {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  stroke-dasharray: 1.75 2.7;
+  fill: none;
+  opacity: 0.55;
+}
+
+.r3-piece {
+  transform: translate(var(--r3-x), var(--r3-y));
+}
+
+.i-websites { --r3-x: 3px; --r3-y: 3px; }
+.i-github { --r3-x: -4px; --r3-y: -4px; }
+.i-experiments { --r3-y: -4.6px; }
+.i-ai .i-core { --r3-x: 4px; --r3-y: -4px; }
+.i-ai .i-caret { --r3-x: 4px; --r3-y: 6px; }
+.i-ai .i-layer { --r3-x: 4px; --r3-y: -1px; }
+.i-x { --r3-x: 4px; --r3-y: -4px; }
+.i-snooze-button { --r3-x: 6.8px; --r3-y: -1.2px; }
+.i-tape-measure { --r3-x: 7px; }
+.i-gem-clip { --r3-y: -3.9px; }
+.i-color-bloom { --r3-x: 2.4px; --r3-y: -2.6px; }
+.i-die-cut { --r3-x: 2.6px; --r3-y: 2.6px; }
+.i-blog { --r3-x: 6.5px; }
+.i-back { --r3-x: -3.2px; }
+.i-unfinished { --r3-x: 4.8px; --r3-y: -7.5px; }
+.i-quote-file { --r3-x: 3px; --r3-y: 3px; }
+.i-hourglass { --r3-x: 4.5px; }
+.i-cursor { --r3-y: 3px; }
+.i-trash { --r3-y: -3.6px; }
+
+/* The piece goes home, and slips out again when it's let go. `play` is a script doing it for a moment
+   (alive.ts); a mouse or the keyboard holds it there as long as it's on the word, like the leg of his name.
+   Only transitions, so whoever interrupts whom, nothing jumps. */
+.r3.play .r3-piece,
+[data-icon]:focus-visible .r3-piece {
+  transform: none;
+}
+
+.r3.play .r3-slot,
+[data-icon]:focus-visible .r3-slot {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-icon]:hover .r3-piece {
+    transform: none;
+  }
+
+  [data-icon]:hover .r3-slot {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .r3-piece {
+    transition: transform var(--land);
+  }
+
+  .r3-slot {
+    transition: opacity var(--press) var(--apart);
+  }
+}

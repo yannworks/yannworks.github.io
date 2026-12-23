@@ -1,0 +1,51 @@
+/* The page is empty, then everything comes in from somewhere: the globe from above with its icons
+   (first.js), the text and the list here. Without `opening` or `flying` on <html>, none of this counts
+   and the page is at rest. */
+.opening { --opening: orbit }
+.opening:not(.coming) .globe { visibility: hidden }
+
+/* How the text comes in: the globe lands (LAND in first.js) and that brings the lines, one after the
+   other, with a fade, a little blur, a few px up. All readable before the first icon runs into the name. */
+.opening {
+  --at: 420ms;       /* the first line. The name doesn't wait. */
+  --step: 45ms;
+}
+@keyframes come-soft { from { opacity: 0; filter: blur(6px); translate: 0 10px } }
+.opening :is(.intro h1, .intro header p, .line) {
+  animation: come-soft 400ms var(--ease-out) calc(var(--at) + var(--n) * var(--step)) backwards;
+}
+.opening .intro :is(h1, header p) { --step: 60ms; --at: 0ms; --n: 0 }
+.opening .intro header p { --n: 1 }
+.line { --n: 0 }
+.line:nth-child(2) { --n: 1 }
+.line:nth-child(3) { --n: 2 }
+.line:nth-child(4) { --n: 3 }
+.line:nth-child(5) { --n: 4 }
+/* The list follows, like everything that shows up on the site (enter.css). */
+.opening :is(section > h2, .drawers > *, #blog) { animation: come-list 360ms var(--ease-out) calc(600ms + var(--n, 5) * 45ms) backwards }
+.opening .drawers { animation: come-line 360ms var(--ease-out) 600ms backwards }
+@keyframes come-list { from { opacity: 0; translate: 0 12px } }
+@keyframes come-line { from { border-color: transparent } }
+.opening section > h2 { --n: 0 }
+.opening .drawers > :nth-child(1) { --n: 1 }
+.opening .drawers > :nth-child(2) { --n: 2 }
+.opening .drawers > :nth-child(3) { --n: 3 }
+.opening .drawers > :nth-child(4) { --n: 4 }
+
+/* The icons are around the globe, so they aren't in the text yet. */
+:is(.opening, .flying) .moons { display: block }
+:is(.opening, .flying) .lead .ico:not(.in) svg { visibility: hidden }
+
+/* The icons on their way: copies, in the page's own pixels. Under 0 they pass behind the globe and the words. */
+.moons { display: none; position: absolute; top: 0; left: 0; pointer-events: none }
+.moon { position: absolute; top: 0; left: 0; will-change: transform }
+.moon svg { display: block; width: 100%; height: 100% }
+
+/* The text while it makes room (first.js cuts it, opening.ts moves it, both put it back). */
+.cut { display: inline-block; white-space: pre; pointer-events: none }
+.said { line-height: normal; transform-origin: 0 60%; position: absolute; left: 0; top: 0; white-space: pre; pointer-events: none }
+:is(.opening, .flying) .away { transform: translateX(var(--room)) }
+html:not(.opening, .flying) .said { display: none }
+.line.fixed { white-space: nowrap }
+.line.fixed .bit { display: inline-block }
+.line.fixed .bit.below { display: block }

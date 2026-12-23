@@ -1,0 +1,114 @@
+/* What stands on the globe: the colors of the sentence's icons, in up to four tones, and the ink line of
+   the rest. The links over it are real links; their names are written on the page, not on the ball. */
+.place { pointer-events: none }
+.place path { stroke: var(--anatomy-hi); stroke-width: 0.8px; stroke-linejoin: round; stroke-linecap: round }
+.place .p-bare { stroke: none }
+.place .p-edge, .place .p-seam, .place .p-grain, .place .p-scale, .place .p-groove, .place .p-ridge, .place .p-stamp, .place .p-hem, .place .p-girder, .place .p-strut { fill: none }
+.place .p-seam, .place .p-inset { stroke: #969289; stroke-width: 0.55px }
+.place .p-fine { stroke: #51493c; stroke-width: 0.55px }
+.place .p-grain { stroke: #ae7748; stroke-width: 0.5px }
+.place .p-scale { stroke: #4a332d; stroke-width: 0.72px }
+.place .p-meniscus { fill: #ff8873; stroke: #ab2c17; stroke-width: 0.65px }
+.place .p-groove { stroke: #8d5b14; stroke-width: 0.55px }
+.place .p-hem { stroke: #a52c1a; stroke-width: 0.65px }
+.place .p-ridge { stroke: #00583e; stroke-width: 0.55px }
+.place .p-stamp { stroke: #ffe29a; stroke-width: 0.64px }
+.place .p-girder { stroke-width: 2.45px }
+.place .p-strut { stroke: #a766ff; stroke-width: 1.28px }
+.place .p-girder.p-small { stroke-width: 1.25px }
+.place .p-strut.p-small { stroke-width: 0.65px }
+@media (max-width: 600px) {
+  .place .p-girder { stroke-width: 1.55px }
+  .place .p-strut { stroke-width: 0.75px }
+  .globe-figure .place .p-stamp, .globe-figure .place .p-grain { display: none }
+}
+.place .p-fold { fill: none; stroke: #58554e; stroke-width: 0.72px }
+.place .p-slot { fill: #12110f; stroke: #99968e; stroke-width: 0.55px }
+.place .p-cab { fill: #fff; stroke-width: 0.6px }
+.p-brass { --top: #ffe29a; --lit: #ffc847; --side: #efb42c; --dark: #dd9f14 }
+.place .p-mark { fill: #fdfdfc; stroke: none }
+.p-coral { --top: #ff9d89; --lit: #ff5638; --side: #df3f22; --dark: #ad2a13 }
+.p-glass { --top: #fff; --lit: #fdeeea; --side: #f3cdc4; --dark: #dba598 }
+.p-violet { --top: #b98aff; --lit: #9344f6; --side: #7a2fd8; --dark: #5a1ba8 }
+.p-jade { --top: #4cc9a4; --lit: #00a375; --side: #008660; --dark: #006347 }
+.p-ink { --top: #55524a; --lit: #2f2d28; --side: #21201c; --dark: #12110f }
+.p-wood { --top: #ffe3bd; --lit: #f7cf9c; --side: #e0b078; --dark: #c08f58 }
+.p-brick { --top: #fff; --lit: #fdfdfc; --side: #e4e1da; --dark: #c9c5bb }
+.p-top { fill: var(--top) }
+.p-lit { fill: var(--lit) }
+.p-side { fill: var(--side) }
+.p-dark { fill: var(--dark) }
+
+/* The place it left, or hasn't taken yet. */
+.place-slot { fill: none; stroke: #fdfdfc; stroke-width: 1.4px; stroke-dasharray: 3.5 4; stroke-linecap: round; opacity: 0; transition: opacity var(--answer); pointer-events: none }
+.place-slot[data-on] { opacity: 0.9 }
+
+/* The links. --x and --y are the middle of the thing, --ex and --ey the point its name starts from,
+   --dx and --dy the way it points, all in the drawing's units. */
+.places { position: absolute; inset: 0; --u: calc(var(--size) / 600); pointer-events: none }
+.places a { position: absolute; top: 0; left: 0; pointer-events: auto; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; border-radius: 50%; width: max(var(--thumb), var(--u) * 100); aspect-ratio: 1; translate: calc(var(--u) * var(--x) - 50%) calc(var(--u) * var(--y) - 50%) }
+.places__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: var(--gap-beside);
+  padding: var(--gap-touching);
+  font: var(--text-label);
+  color: var(--ink);
+  white-space: nowrap;
+  translate: calc(var(--u) * (var(--ex) - var(--x)) - 50% + var(--dx) * 50%) calc(var(--u) * (var(--ey) - var(--y)) - 50% + var(--dy) * 50%);
+  transition: opacity var(--answer), color var(--answer);
+}
+/* What a press does: said when somebody points at it. */
+.places__leads { display: none; color: var(--muted); font: var(--text-note); align-self: center }
+/* The arrow of the sentence's links (base.css). A name has a taller line than they do. */
+.places__name { position: relative; --mark-drop: -0.12em }
+.places [data-on] .places__leads { display: inline }
+.places__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+/* The rest steps back. */
+.globe[data-pointed] .places a:not([data-on]) .places__label { color: var(--muted) }
+.places a[data-out] .places__label, .globe:is([data-tower], [data-arriving]) .places__label { opacity: 0 }
+
+/* The globe makes room for the names around it: home/intro.css. The pencil's has the least. */
+@media (max-width: 1239px) {
+  .places [data-to='blog'] .places__leads {
+    position: absolute;
+    top: calc(100% + var(--gap-row));
+    right: var(--gap-touching);
+  }
+}
+/* Beside the list (home/intro.css) nothing goes over it. The mailbox has no room for a word more, and the sentence
+   has said it. */
+@media (min-width: 1101px) and (min-height: 500px) {
+  .places [data-to='x'] .places__leads { display: none !important }
+  /* With what it leads to, the crane's name would begin over the drawers. */
+  .places [data-to='github'][data-on] .places__label { margin-left: var(--gap-block) }
+}
+@media (max-width: 999px) {
+  /* Separate the two names above the ring even when the pencil turns towards us. */
+  .places [data-to='github'] .places__label { margin-left: calc(-1 * var(--gap-edge)) }
+}
+@media (max-width: 599px) {
+  .places [data-to='blog'] .places__leads { display: none !important }
+}
+
+@media (max-width: 359px) {
+  .places__label { font: var(--text-note-link) }
+}
+
+/* Only the names fit when the globe sits below the byline at high zoom. */
+@media (max-width: 311px) {
+  .places [data-to='github'] .places__label { margin-left: 0 }
+  .places .places__leads { display: none !important }
+}
+
+/* Before a script takes over, a mouse and a keyboard get the same words. */
+.globe:not([data-ready]) .places a:is(:hover, :focus-visible) .places__leads { display: inline }
+
+/* The opening brings them one by one. */
+.opening .globe:not([data-ready]) :is(.place, .places) { visibility: hidden }
+
+/* The flask on its way to the list: a drawing in the page's own pixels, over everything. */
+.flask-away { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 5; --anatomy-hi: var(--ink) }
+.flask-away path { stroke-width: 1.2px }

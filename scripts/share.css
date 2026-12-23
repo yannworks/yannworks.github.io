@@ -1,0 +1,21 @@
+/* Turns the home page, at rest, into the picture shown when the site is shared (1200 x 630):
+   the name, five icons and the globe, large enough to read in a small preview.
+   scripts/make-share.py lays it over the page. 56 px stay empty on every side: the drawing of the globe
+   has air of its own, so its box goes past the edge. */
+html, body { width: 1200px; height: 630px; overflow: hidden !important }
+.page.home { width: 1200px; height: 630px; margin: 0; padding: 0 }
+#experiments, .home section, feedback-toolbar, [data-feedback-toolbar] { display: none !important }
+.intro { position: absolute; inset: 0 }
+.intro header { position: static; display: block; padding: 0 }
+.intro header > div:first-child { position: absolute; left: 55px; top: 60px }
+.intro h1 { margin: 0; font-size: 240px; line-height: 1 }
+.intro header p { margin: 18px 0 0; font-size: 54px; line-height: 1.2 }
+/* What stands on it goes up to the top edge; the names around it would be too small to read. */
+.intro .globe { --size: 500px; position: absolute; top: 7px; right: 24px; margin: 0 }
+.places { display: none }
+/* Nothing to press in a picture. */
+.france { text-decoration: none }
+.lead { position: absolute; left: 38px; top: 434px; margin: 0; display: flex; gap: 15px; visibility: hidden; font-size: 0 }
+.lead .line, .lead .bit, .lead .key { display: contents }
+.lead .snooze-button { display: none }
+.lead .ico, .lead .key .ico { display: block; width: 72px; height: 72px; margin: 0 !important; visibility: visible }

@@ -1,0 +1,152 @@
+/* The room a piece is shown in: a drawer of the home page, or a post (src/blog/live.tsx).
+   Whoever shows it gives the hue. */
+
+/* What's in a drawer: one thing, large, to put a hand on. */
+.stage {
+  display: grid;
+  place-items: center;
+  padding: var(--gap-break) var(--bleed);
+  color: var(--ink);
+  isolation: isolate;
+}
+
+/* A drawer opens for the first time: the piece comes out of the row with it. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-new] > :not(.stage__desk, .stage__wells) {
+    --from: 0 -16px;
+    animation: enter var(--enter) var(--apart) backwards;
+  }
+
+  /* Stickers are put down one after the other, */
+  .stage[data-new] .die-cut {
+    animation: put-down var(--move) calc((1 + var(--turn)) * var(--apart)) backwards;
+  }
+
+  /* and the places of the colors open around the dot. */
+  .stage[data-new] .stage__wells > i {
+    --grow: 0.6;
+    animation: put-down var(--move) calc((2 + var(--turn-of) / 3) * var(--apart)) backwards;
+  }
+
+  .stage[data-new] .stage__wells > :not(i) {
+    animation: put-down var(--move) var(--apart) backwards;
+  }
+
+  /* Pulled by hand it's already in sight, and a key opens everything at once. */
+  [data-at-once] .stage[data-new] :is(.stage > *, .die-cut, .stage__wells > *) {
+    animation: none;
+  }
+}
+
+@keyframes put-down {
+  from {
+    opacity: 0;
+    scale: var(--grow, 1.25);
+  }
+}
+
+/* Empty until its script comes: it has the height it had when you left (drawers.js). */
+.stage:empty {
+  min-height: var(--room, 0);
+}
+
+/* These bring their own room. */
+.stage[data-stage='die-cut'],
+.stage[data-stage='tape-measure'] {
+  padding: 0;
+}
+
+/* The paper clip stands above its sheet: that's most of the room there. */
+.stage[data-stage='gem-clip'] {
+  padding-top: var(--gap-beside);
+}
+
+.stage__desk {
+  --size: 150px;
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+.stage__desk .die-cut {
+  --w: calc(var(--size) * var(--k));
+  position: absolute;
+  left: calc((100% - var(--w)) * var(--x));
+  top: calc((100% - var(--w)) * var(--y));
+  width: var(--w);
+  height: var(--w);
+}
+
+.stage__wells {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 260px;
+  height: 260px;
+}
+
+.stage__wells > i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--drawer-deep);
+  transform: rotate(var(--turn)) translateY(-112px);
+}
+
+.stage__snooze.snooze-button {
+  --snooze-button-h: clamp(54px, 18vw, 92px);
+  font-size: clamp(1.125rem, 6vw, 2.125rem);
+  letter-spacing: -0.02em;
+}
+
+/* What it's doing replaces what it does, in the same place. */
+.stage__words {
+  display: grid;
+}
+
+.stage__words > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition:
+    opacity var(--answer),
+    transform var(--move),
+    visibility var(--answer);
+}
+
+.stage__words > [data-now] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--apart), var(--apart), 0s;
+}
+
+/* `.stage` first: a piece's own styles come later than these in a build. */
+.stage .stage__clip.gem-clip {
+  --clip-height: 5em;
+  --gem-clip-wire: var(--hue);
+  --gem-clip-line: color-mix(in oklab, var(--hue) 45%, var(--gem-clip-bg));
+  width: min(100%, 45rem);
+  /* The command holds on one line beside the clip: 16 px once it's code. */
+  font-size: clamp(1.0625rem, 4.6vw, 1.111rem);
+}
+
+@media (max-width: 700px) {
+  .stage__desk {
+    --size: 118px;
+  }
+
+  .stage__desk .die-cut {
+    left: calc((100% - var(--w)) * var(--px));
+    top: calc((100% - var(--w)) * var(--py));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__words > span {
+    transform: none;
+    transition: opacity var(--answer);
+  }
+}

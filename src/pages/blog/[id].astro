@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Back from '../../layouts/Back.astro'
+import { Icon } from '../../icons/Icon'
+import { Posts, sign } from '../../blog/Posts'
+import Glue from '../../blog/Glue.astro'
+import { glue } from '../../blog/glue'
+import { getPosts, day, minutes, row } from '../../posts'
+import { SITE } from '../../site'
+import '../../post.css'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, others: posts.filter((p) => p !== post).slice(0, 4).map(row) } }))
+}
+const { post, others } = Astro.props
+const { date, icon } = post.data
+const title = glue(post.data.title)
+const line = post.data.line && glue(post.data.line)
+const { Content } = await render(post)
+---
+
+<Base title={`${post.data.title} · yann`} description={post.data.line ?? `${post.data.title}, a post by yann`} type="article">
+  <main class="page hung post">
+    <Back flies to="/#blog" />
+    <header>
+      <span class="post__sign" data-icon={sign(icon)}><Icon name={sign(icon)} /></span>
+      <h1>{title}</h1>
+      {line && <p class="post__line">{line}</p>}
+      <p class="post__facts muted"><time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time> <span>{minutes(post.body)} min read</span></p>
+    </header>
+    <article class="prose"><Glue><Content /></Glue></article>
+    <footer>
+      <p class="post__end">My DMs are open on <a class="mark" href={SITE.x} target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="yannworks on x, opens a new tab"><Icon name="x" /></a>.</p>
+      {others.length > 0 && <><h2>More posts</h2><Posts posts={others} /></>}
+    </footer>
+    <Back to="/#blog" />
+  </main>
+  <script>
+    import { alive } from '../../icons/alive'
+    import { clips } from '../../blog/clips'
+    import { pieces } from '../../blog/pieces'
+    import { enter } from '../../enter'
+    const prose = document.querySelector('.prose')!
+    clips(prose)
+    pieces(prose)
+    alive()
+    enter(document.querySelectorAll('.prose .piece'))
+  </script>
+</Base>

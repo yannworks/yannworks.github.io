@@ -1,0 +1,116 @@
+.die-cut {
+  --die-cut-focus: light-dark(#21201c, #eeeeec);
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  overflow: visible;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A movable sticker owns its drags: the page doesn't scroll or select text under it. */
+.die-cut[data-movable] {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.die-cut[data-held] {
+  cursor: grabbing;
+}
+
+.die-cut[data-movable]:focus-visible {
+  outline: 2px solid var(--die-cut-focus);
+  outline-offset: 2px;
+  border-radius: 22%;
+}
+
+/* ───────────── Gestures ─────────────
+   One per sticker, its mood's own. DieCut.tsx puts data-mood on one sticker at a time, takes it off
+   when the gesture is over, and never does it for somebody who asked for less motion.
+   Lengths are the units of the drawing: 128 for the whole sticker. */
+.die-cut [data-eye],
+.die-cut [data-move],
+.die-cut [data-part] {
+  transform-box: view-box;
+}
+
+.die-cut[data-mood] :is([data-lid], [data-pupil], [data-eye], [data-move], [data-part='eyes']) {
+  animation: var(--mood) both;
+}
+
+/* MacBook Air, doubt: it squints a little more, and looks at you sideways. */
+.die-cut[data-mood][data-sticker='macbook-air'] [data-lid] { animation-name: die-cut-doubt-lid; }
+.die-cut[data-mood][data-sticker='macbook-air'] [data-pupil] { animation-name: die-cut-doubt-look; }
+@keyframes die-cut-doubt-lid { 20%, 74% { translate: 0 3px; } }
+@keyframes die-cut-doubt-look { 24%, 70% { translate: -2.6px 0.6px; } }
+
+/* Mug, wired: it never blinks, its pupils jump. */
+.die-cut[data-mood][data-sticker='mug'] [data-pupil] {
+  animation: die-cut-wired var(--mood);
+}
+@keyframes die-cut-wired {
+  0% { translate: 0 0; }
+  8%, 26% { translate: 6.5px 1.5px; }
+  34%, 48% { translate: 1px -5px; }
+  56%, 82% { translate: 5px 5px; }
+  92% { translate: 0 0; }
+}
+
+/* Headphones, annoyed: they roll their eyes. */
+.die-cut[data-mood][data-sticker='headphones'] [data-pupil] {
+  animation: die-cut-annoyed var(--mood);
+}
+@keyframes die-cut-annoyed {
+  18% { translate: -3px -2px; }
+  38% { translate: 0 -5.5px; }
+  58% { translate: 4px -4px; }
+  78% { translate: 3px 0; }
+}
+
+/* Globe, lost: it turns to see where it is, and its eyes arrive late. */
+.die-cut[data-mood][data-sticker='globe'] :is([data-move], [data-part='eyes']) {
+  transform-origin: 50px 47px;
+  animation: die-cut-lost var(--long-mood) both;
+}
+.die-cut[data-mood][data-sticker='globe'] [data-pupil] {
+  animation: die-cut-lost-look var(--long-mood);
+}
+@keyframes die-cut-lost {
+  22%, 40% { rotate: -5deg; }
+  64%, 78% { rotate: 4deg; }
+}
+@keyframes die-cut-lost-look {
+  16% { translate: 1.5px 0; }
+  34%, 46% { translate: -1.5px 2px; }
+  58% { translate: -1.5px 1px; }
+  76%, 84% { translate: 2px -1px; }
+}
+
+/* Sleepy button: it almost falls asleep, and catches itself. */
+.die-cut[data-mood][data-sticker='button'] :is([data-lid], [data-move], [data-eye]) {
+  animation: var(--long-mood) both;
+}
+.die-cut[data-mood][data-sticker='button'] [data-lid] { animation-name: die-cut-sleepy-lid; }
+.die-cut[data-mood][data-sticker='button'] :is([data-move], [data-eye]) { animation-name: die-cut-sleepy-nod; }
+@keyframes die-cut-sleepy-lid {
+  50%, 60% { translate: 0 5.6px; }
+  67%, 76% { translate: 0 -2.2px; }
+}
+@keyframes die-cut-sleepy-nod {
+  50%, 60% { translate: 0 1.6px; }
+  67% { translate: 0 -0.8px; }
+}
+
+/* Notebook, caught: it checks whether you're still looking. You are. */
+.die-cut[data-mood][data-sticker='notebook'] [data-pupil] {
+  animation: die-cut-caught var(--mood);
+}
+@keyframes die-cut-caught {
+  0% { translate: 0 0; }
+  24%, 62% { translate: 6.4px 0.8px; }
+  74% { translate: 0 0; }
+}

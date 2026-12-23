@@ -1,0 +1,32 @@
+---
+// The introduction: the name, the globe and five lines. Plain HTML, complete without a script.
+// What moves in it is the globe (src/globe) and the opening (src/openings), which also owns
+// the button's eyes.
+import { SITE } from '../site'
+import Places from '../places/Places.astro'
+import Name from '../name/Name.astro'
+import { Icon } from '../icons/Icon'
+import '../experiments/snooze-button/SnoozeButton.css'
+import './intro.css'
+
+const { posts } = Astro.props as { posts: number }
+---
+
+<div class="intro">
+  <header>
+    <div>
+      <h1><Name /></h1>
+      <p class="muted">student in <button type="button" class="france" aria-label="france, show the eiffel tower">france</button></p>
+    </div>
+  </header>
+  {/* Only the three links get an arrow (intro.css). */}
+  <p class="lead">
+    <span class="line">i make <span class="key" data-icon="websites">websites<Icon name="websites" /></span>, <span class="bit">sometimes just a <button type="button" class="snooze-button" data-tone="ink" data-lid="rest"><span class="snooze-button__label">button</span><span class="snooze-button__eyes" aria-hidden="true">{[0, 1].map(() => <span class="snooze-button__eye"><span class="snooze-button__ball"><span class="snooze-button__white"><span class="snooze-button__pupil" style="transform:translate(0%,28.8%)" /></span></span></span>)}</span></button>.</span></span>
+    <span class="line">i’ve got no finished projects, <span class="bit">my <a class="key mark" href={SITE.github} target="_blank" rel="noopener noreferrer" data-icon="github" aria-label="yannworks on github, opens a new tab"><Icon name="github" /></a> can confirm.</span></span>
+    <span class="line">the <a class="key" href="#experiments" data-icon="experiments">experiments<Icon name="experiments" /></a> work tho.</span>
+    <span class="line">learning a lot about <span class="key" data-icon="ai">ai<Icon name="ai" /></span>.</span>
+    <span class="line">my dms are open on <a class="key mark" href={SITE.x} target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="yannworks on x, opens a new tab"><Icon name="x" /></a>.</span>
+  </p>
+  {/* After the words: it's ten times heavier than they are, and on a slow network they'd wait for it. */}
+  <Places posts={posts} />
+</div>

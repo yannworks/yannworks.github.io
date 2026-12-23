@@ -1,0 +1,101 @@
+/* The same family as motion.ts, for the CSS: one name is a whole decision, `transition: scale var(--press)`.
+   No other file writes a duration or a curve. */
+:root {
+  /* One curve: everything leaves at once and arrives gently. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --press: 100ms var(--ease-out); /* under the finger, on its way down */
+  --answer: 160ms var(--ease-out); /* it changes where it is: a color, a fade, a press let go */
+  --move: 240ms var(--ease-out); /* something small takes another place */
+  --enter: 360ms var(--ease-out); /* something arrives on the page */
+  --apart: 45ms; /* between two that arrive together */
+
+  /* Two of the three springs, drawn as curves (.team/req/motion/linear.mjs): LAND, for something light
+     that falls into its place, and SLIDE, for something heavy. The third one only follows hands. */
+  --land: var(--move);
+  --slide: var(--enter);
+  --slide-curve: var(--ease-out);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --land: 350ms linear(0, 0.01 2%, 0.056 5%, 0.127 8%, 0.31 14%, 0.56 22%, 0.693 27%, 0.802 32%, 0.884 37%, 0.953 43%, 1.001 50%, 1.025 59%, 1.024 74%, 1);
+    --slide-curve: linear(0, 0.011 2%, 0.057 5%, 0.153 9%, 0.454 20%, 0.593 26%, 0.704 32%, 0.788 38%, 0.859 45%, 0.919 54%, 0.962 66%, 0.988 84%, 1);
+    --slide: 440ms var(--slide-curve);
+  }
+}
+
+/* The exception: the stickers are actors. How long a mood is held is part of the drawing. */
+:root {
+  --mood: 1.2s ease-in-out;
+  --long-mood: 2s ease-in-out;
+}
+
+/* Everything that can be pressed says it felt the press: a small thing gives way, a row gets darker. */
+.back,
+.code,
+.france,
+.wall,
+.lead a .ico {
+  transition: scale var(--answer);
+}
+
+:is(.back, .code, .france, .wall):active,
+.lead a:active .ico {
+  scale: 0.97;
+  transition: scale var(--press);
+}
+
+/* So small that 3% can't be seen. */
+.lead a:active .ico {
+  scale: 0.88;
+}
+
+.posts a,
+.pull-tab__trigger {
+  transition: background-color var(--answer);
+}
+
+.posts a[data-here],
+.posts a:active,
+.drawers .pull-tab__trigger:active {
+  --icon-paper: var(--sheet-held);
+  background: var(--sheet-held);
+  transition: background-color var(--press);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.back, .code, .france, .wall, .lead a .ico) {
+    scale: none !important;
+  }
+
+  :is(.back, .code, .france, .wall, .lead a):active {
+    opacity: 0.7;
+  }
+}
+
+/* From one page to another: the old one is gone before the new one can be read, and nothing waits for it. The
+   sign of a post flies from its row to the top of the post, and back; « yann » goes from the way back to the
+   big name. Both slide, like a drawer, and they say where you went. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-old(yann) {
+    animation-duration: 100ms;
+  }
+
+  /* It starts when the old one is over: two titles are never printed on each other. */
+  ::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-delay: 100ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 440ms;
+    animation-timing-function: var(--slide-curve);
+  }
+}
