@@ -19,7 +19,7 @@ const caption = (text?: string | null) => (text ? `<figcaption>${safe(text)}</fi
 const shown = (many: boolean) => ({
   layout: 'constrained',
   sizes: many
-    ? '(min-width: 1000px) 432px, (min-width: 656px) 290px, calc(50vw - 22px)'
+    ? '(min-width: 1000px) 432px, (min-width: 656px) 290px, (min-width: 600px) calc(50vw - 38px), calc(100vw - 32px)'
     : '(min-width: 1920px) and (min-height: 1100px) 1095px, (min-width: 1000px) 876px, (min-width: 656px) 592px, calc(100vw - 32px)',
 })
 

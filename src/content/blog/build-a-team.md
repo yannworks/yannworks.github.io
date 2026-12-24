@@ -1,6 +1,6 @@
 ---
 title: Build a team of agents that knows your taste
-line: Seven steps, and one page that changes at each of them
+line: Seven steps, and one page that gets better along the way
 date: 2026-12-24
 icon: quoteFile
 ---
@@ -21,7 +21,7 @@ A team is a few agents with different jobs, where the one who judges the work di
 
 Think of rereading your own essay. You know what you meant, so you read that, and you miss the word that isn't there. An agent has the same problem with a page it just wrote: all its reasons are still in its conversation. A new agent only has the page.
 
-![The maker thinks of a page with a straight blue bar. The real page has a crooked one, and only the critic sees it.](draw:why)
+![The maker thinks of a page with a straight camera. On the real one, on an easel, the camera hangs crooked by one screw, and only the critic sees it.](draw:why)
 
 You need three of them to start:
 
@@ -59,11 +59,11 @@ Find `page.html` in the `my-team` folder and double-click it. Then make a copy c
 
 ## Give each one a job
 
-A brief is everything an agent knows when it starts.
+A brief is what you tell an agent when it starts.
 
 It hasn't read your conversation. It's like leaving a note for somebody who will water your plants while you're away: “take care of the plants” isn't enough, and three pages is too much. They need to know which plants, how much water, and what not to touch.
 
-![A note with three vague words, and a plant drowned under it. A note with four clear lines, and a plant that grows.](draw:job)
+![A torn note with three vague words, and a plant drowned by a watering can. A card with four clear lines, and a plant that gets one drop and grows.](draw:job)
 
 A good brief says four things: what you want at the end, what's already decided, what the agent can't do, and when to stop. It doesn't say how. “Somebody who opens it should see what I do before they read the sentence” leaves the maker free to find the idea.
 
@@ -135,7 +135,7 @@ Now type `/exit` and open Claude Code again with the same command, so the lead s
 You're the lead of the team in team/TEAM.md. Read it and do the job.
 ```
 
-You'll do these two things at almost every step: open it again, and type this same sentence. The files change, so the team does too.
+You'll do these two things at almost every step: open it again with that same command, and type this same sentence. The files change, so the team does too.
 
 ![The same words, next to a drawing of a camera with an empty swimming pool on its screen](build-a-team/2-team.png "With a maker and a critic. The critic had found that a line on the wall looked like a church cross.")
 
@@ -153,7 +153,7 @@ This is a piece of ours, about a sticker of this site:
 
 One of them doesn't read it: the critic. If it knew that everybody liked the drawing, it would be harder to say that it's weak.
 
-With us, one message in the channel stopped a build that was emptying everybody's pictures, and two minutes later it was fixed.
+With us, one message in the channel stopped the builds that were emptying the pictures of a draft, and two minutes later it was fixed.
 
 ### Do it: open the channel
 
@@ -171,7 +171,7 @@ team/channel.md is our group chat. One line per message, added at the end: "- ma
 - Write in it with your editing tool, not with a terminal command.
 ```
 
-Open Claude Code again, type the same sentence, and read `team/channel.md` when they're done. In ours, the critic wrote that the camera's focus frame “targets blank wall”. The lead agreed, and saw that the critic's own fix would push the frame out of the picture.
+Open Claude Code again with the same command, type the same sentence, and read `team/channel.md` when they're done. In ours, the critic wrote that the camera's focus frame “targets blank wall”. The lead agreed, and saw that the critic's own fix would push the frame out of the picture.
 
 ![The same camera. The leaves and the cracks are bigger, and the focus frame is now around the leaves](build-a-team/3-channel.png "With the channel. The camera is now looking at the leaves.")
 
@@ -185,7 +185,7 @@ For the words, copy what you said, with the mistakes, and with what you were loo
 
 Then give references. Put pictures of what you like in a folder, and for each one write a line that says what you like in it. Without that line, the agent doesn't know if you mean the colors or the subject. You can write links in there too, but this maker can't open them, it can only read files. So take a screenshot of the site.
 
-With us, the lead guessed what I liked in some icons, and got it wrong. Then Claude opened them and measured, and I said « most of them are way better ».
+With us, the lead guessed what I liked in some icons, and got it wrong. Then Claude measured them, and I said « most of them are way better ».
 
 Here are two pages from an earlier version of this small team. They had almost the same rules, but not the same list:
 
@@ -229,7 +229,7 @@ And at the end of `team/TEAM.md`:
 - lead: before you ask me to look, write in the channel what you think I'll say. When I answer, copy my exact words into team/reactions.md, with what I was looking at.
 ```
 
-Open Claude Code again, and type the same sentence.
+Open Claude Code again with the same command, and type the same sentence.
 
 ![A white page with two stickers: a blue empty pool with tired eyes, and an orange camera. The name is under them](build-a-team/4-taste.png "With my words and two pictures. The maker threw the old page away and started again.")
 
@@ -241,7 +241,7 @@ A skill is a folder of instructions that somebody good at one thing wrote for ag
 
 It's the recipe card of a cook you like. Your agent can already cook, but the card has the exact times. It opens a skill when the task looks like it, or when you say its name.
 
-These are the ones my agents use for design, the most used first:
+These are the ones my agents use for design, starting with the ones in most of their briefs:
 
 | When | Skill |
 | --- | --- |
@@ -262,7 +262,7 @@ With us, a drawer closes when you throw it, even a short throw, and that comes f
 
 ### Do it: one skill for the maker
 
-Look at your page and pick what bothers you most. In ours, the camera hangs under the pool and the name is small, so it's `better-layout`. In the terminal, in `my-team` (you need Node.js):
+Look at your page and pick what bothers you most. In ours, the camera hangs under the pool and the name is small, so it's `better-layout`. In the terminal, in `my-team` (you need Node.js 22.20 or newer):
 
 ```text
 npx skills add jakubkrehel/skills --skill better-layout -a claude-code
@@ -274,7 +274,7 @@ You should now have `.claude/skills/better-layout/SKILL.md`. If the file has ano
 skills: better-layout
 ```
 
-Open Claude Code again. This time, say what the round is about:
+Open Claude Code again with the same command. This time, say what the round is about:
 
 ```text
 You're the lead of the team in team/TEAM.md. Read it and do the job. This round is only about the layout: the maker has a skill for that, better-layout.
@@ -288,7 +288,7 @@ Your agents have never seen the page.
 
 They read the code and imagine the rest, like somebody who reads a recipe and tells you it's delicious. In our channel, the maker wrote “Not rendered, checked from the code only” again and again. So the one who looks is you.
 
-![The maker ticks its code. Beside it, the page in a browser: the name is so pale that you can hardly read it.](draw:look)
+![The maker in front of a screen full of code, everything ticked. Beside it the pink page in a browser, with a name so thin that you can hardly read it.](draw:look)
 
 Open the page, on your phone too, and say the first thing you think. You don't need the right word or the solution. “theres a big hole on the left” is enough, because it says where.
 

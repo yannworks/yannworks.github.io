@@ -108,5 +108,5 @@ If you make a mistake in one of these (a name that doesn't exist, a pair with th
 - `skill.ts` makes the agents' buttons press together, `skill/` has their files.
 - `chat.ts` brings the messages and changes the drawing, `bots/` has the faces.
 - `Parts.astro` is the list of the parts, `parts.ts` says which one is being read.
-- `clips.ts` puts the paper clip on the code, and « copy » beside it.
+- `clips.ts` puts the paper clip on the code, and « copy » beside it. A block taller than about a screen half shows its beginning and « show all N lines »; the clip copies all of it either way.
 - `src/post.css` is the look of the page.

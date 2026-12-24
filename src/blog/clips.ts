@@ -9,6 +9,27 @@ const wire = (behind = false) => `
     </svg>
   </span>`
 
+/** A long block shows its beginning, so the post can be crossed. The clip copies all of it, open or not. Without a
+    script, or when it's hardly longer than what would be shown, it's all there. */
+function fold(paper: HTMLPreElement) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+  if (paper.scrollHeight < 25 * rem) return
+  const lines = paper.innerText.trimEnd().split('\n').length
+  const more = document.createElement('button')
+  more.type = 'button'
+  more.className = 'unfold'
+  more.textContent = `show all ${lines} lines`
+  paper.dataset.folded = ''
+  paper.after(more)
+  more.addEventListener('click', () => {
+    delete paper.dataset.folded
+    // The button goes, so the keyboard goes on from the block.
+    paper.tabIndex = -1
+    paper.focus({ preventScroll: true })
+    more.remove()
+  })
+}
+
 export function clips(root: ParentNode) {
   root.querySelectorAll('pre').forEach((paper) => {
     const block = document.createElement('div')
@@ -25,6 +46,7 @@ export function clips(root: ParentNode) {
     const button = block.querySelector('button')!
     button.before(paper)
     const clip = gemClip(block)
+    fold(paper)
     button.addEventListener('click', (event) => {
       // The page puts no-break spaces inside « »: they aren't part of the text.
       const value = paper.innerText.trimEnd().replace(/\u00a0/g, ' ')
