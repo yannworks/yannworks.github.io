@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-look" viewBox="0 0 876 340" role="img" aria-label="The maker approves the code, but the name on the profile is barely visible in the browser.">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .fig-look.play .m-nod { transform-origin:124px 292px; animation: look-nod 3s cubic-bezier(.23,1,.32,1) }
+      .fig-look.play .m-check { animation: look-check 3s cubic-bezier(.23,1,.32,1) }
+      .fig-look.play .m-line { transform-origin:394px 168px; animation: look-pull 3s cubic-bezier(.23,1,.32,1) }
+      .fig-look.play .m-tip { animation: look-point 3s cubic-bezier(.23,1,.32,1) }
+      .fig-look.play .m-browser { animation: look-open 3s cubic-bezier(.23,1,.32,1) }
+    }
+    @keyframes look-nod {
+      0%,8%,32%,100% { transform:none }
+      16% { transform:translateY(7px) rotate(9deg) }
+    }
+    @keyframes look-check {
+      0%,13% { opacity:0; transform:translateY(8px) }
+      25%,100% { opacity:1; transform:none }
+    }
+    @keyframes look-pull {
+      0%,34% { transform:scaleX(0) }
+      62%,100% { transform:none }
+    }
+    @keyframes look-point {
+      0%,34% { opacity:0; transform:translateX(-85px) }
+      39% { opacity:1 }
+      62%,100% { opacity:1; transform:none }
+    }
+    @keyframes look-open {
+      0%,49% { opacity:0; transform:translateX(-32px) }
+      88%,100% { opacity:1; transform:none }
+    }
+  </style>
+
+  <rect x="121" y="46" width="246" height="230" rx="12" fill="white" stroke="#bcbcb8" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#4155f8" stroke-width="7">
+      <path d="M170 73L154 86L170 99M203 73L219 86L203 99M191 69L181 103"/>
+    </g>
+    <g stroke-width="11">
+      <path stroke="#666560" d="M248 86H309M185 123H212M287 154H326M213 185H270M185 216H223"/>
+      <path stroke="#ff5638" d="M234 123H301M292 185H315"/>
+      <path stroke="#ffbd0b" d="M213 154H265"/>
+    </g>
+    <g class="m-check" stroke="#00a375" stroke-width="10">
+      <path d="M279 231L295 246L329 210"/>
+    </g>
+  </g>
+  <g class="m-nod">
+    <g transform="translate(24 164) scale(2.8)">
+      <path fill="#00a375" d="M5 42L22 18Q26 12 35 12H49Q63 12 59 25L52 46Q50 53 40 53H12Q-2 53 5 42Z"/>
+      <g fill="#21201c">
+        <circle cx="41" cy="24" r="3.6"/>
+        <circle cx="51" cy="26.5" r="3.2"/>
+      </g>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#666560" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g class="m-line"><path d="M394 168H481"/></g>
+    <g class="m-tip"><path d="M460 147L483 168L460 189"/></g>
+  </g>
+
+  <g class="m-browser">
+    <g fill="white" stroke="#bcbcb8" stroke-width="4">
+      <rect x="511" y="46" width="302" height="230" rx="12"/>
+      <path d="M511 84H813"/>
+    </g>
+    <g fill="#aaa9a4">
+      <circle cx="533" cy="65" r="5"/>
+      <circle cx="550" cy="65" r="5"/>
+      <circle cx="567" cy="65" r="5"/>
+    </g>
+    <rect x="592" y="60" width="162" height="10" rx="5" fill="#e1e1de"/>
+    <circle cx="662" cy="132" r="33" fill="#4155f8"/>
+    <g fill="white">
+      <circle cx="662" cy="124" r="10"/>
+      <path d="M643 151C643 132 681 132 681 151Q662 162 643 151Z"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#f0f0ee" stroke-width="3.75" d="M573 182C566 175 555 179 556 186C557 194 574 190 574 199C574 207 562 209 555 203
+        M596 188V205M596 196C596 184 581 184 581 196C581 209 596 209 596 196
+        M605 205V188M605 194C605 185 618 184 618 194V205M618 194C618 185 631 184 631 194V205
+        M650 205V179L661 198L672 179V205
+        M695 188V205M695 196C695 184 680 184 680 196C680 209 695 209 695 196
+        M704 205V188M704 195Q707 187 714 188
+        M725 181V200Q725 206 732 205M720 188H731
+        M741 188V205M741 179V180
+        M750 205V188M750 195C750 185 765 184 765 195V205"/>
+      <path stroke="#999993" stroke-width="9" d="M571 227H753M608 247H716"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+{
+  "day": "23 December",
+  "who": {
+    "stickers": {
+      "does": "draws them",
+      "sign": "maker"
+    },
+    "taste": {
+      "does": "guesses what I'll say",
+      "sign": "taste"
+    },
+    "lead": {
+      "does": "decides",
+      "sign": "lead"
+    },
+    "yann": {
+      "me": true
+    }
+  },
+  "said": [
+    {
+      "who": "stickers",
+      "at": "09:13",
+      "text": "First pair ready […]",
+      "shows": [
+        "first"
+      ],
+      "now": "The first mug",
+      "alt": "A red mug with two wide eyes and a small wavy mouth"
+    },
+    {
+      "who": "taste",
+      "at": "09:14",
+      "text": "[…] Mug: drop the mouth, smaller oval eyes that touch, one over the rim. […]"
+    },
+    {
+      "who": "lead",
+      "at": "09:15",
+      "text": "Stickers: no mouth on any of the eight (taste and the skeptic agree, taste was right against its own list). […]",
+      "shows": [
+        "second"
+      ],
+      "now": "No mouth, new eyes",
+      "alt": "The mug without a mouth. Its body leans more, its eyes touch, and one of them goes over the rim"
+    },
+    {
+      "who": "lead",
+      "at": "09:17",
+      "text": "Yann, about 09:14, « it looks cool asf :3 », most likely about round 1 of the stickers (Air with the half-closed eye, mug WITH its little mouth). He didn't name them. So round 1 is kept […]",
+      "shows": [
+        "first",
+        "second"
+      ],
+      "now": "The first one is kept",
+      "alt": "Both mugs side by side: the first one with its mouth, and the new one without"
+    },
+    {
+      "who": "lead",
+      "at": "09:30",
+      "text": "The eight stickers are drawn ([…], sent to Yann with the two mugs). […]",
+      "shows": [
+        "mouth",
+        "final"
+      ],
+      "now": "With and without",
+      "alt": "Two mugs with the body of the first one and smaller eyes. The left one has a mouth, the right one doesn't"
+    },
+    {
+      "who": "yann",
+      "at": "15:03",
+      "text": "[…] and no mouth.",
+      "shows": [
+        "final"
+      ],
+      "now": "The one on this site",
+      "alt": "Only the mug without a mouth is left"
+    }
+  ]
+}

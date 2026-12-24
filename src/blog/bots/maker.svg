@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g data-body="" fill="#00a375">
+    <path d="M5 42L22 18Q26 12 35 12H49Q63 12 59 25L52 46Q50 53 40 53H12Q-2 53 5 42Z"/>
+  </g>
+  <g data-eyes="" fill="#21201c">
+    <circle cx="41" cy="24" r="3.6"/>
+    <circle cx="51" cy="26.5" r="3.2"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+---
+// The parts of a long post, in the empty margin on its left (parts.css). Links, so it works without a script.
+// The arrow stands at the part being read (parts.ts). With fewer than four parts there's nothing to find.
+import { glue } from './glue'
+import './parts.css'
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[]
+}
+const parts = Astro.props.headings.filter(({ depth }) => depth === 2)
+---
+
+{parts.length > 3 && (
+  <div class="parts">
+    <nav aria-label="Parts of this post">
+      <ul role="list">{parts.map(({ slug, text }) => <li><a href={`#${slug}`}>{glue(text)}</a></li>)}</ul>
+    </nav>
+  </div>
+)}

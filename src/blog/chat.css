@@ -1,0 +1,466 @@
+/* A conversation in iMessage's clothes, because everybody can read one. Its sizes, greys and blue are
+   measured on the real one, so they aren't the site's and stop at the edge of .chat__app. What moves
+   keeps the site's times (motion.css). */
+.chat {
+  --their: #e9e9ea;
+  --mine: linear-gradient(#4b97f5, #408cf6);
+  --quiet: #6d6d72;
+  --face: 2.25rem;
+  --picture: 6.25rem; /* the picture of the group: one drawing */
+  --two: 0.86; /* when there are two */
+  --aside: 2.7rem;
+}
+
+.chat__app {
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: #000;
+  font: 400 1.0625rem/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.chat__talk {
+  padding: var(--gap-row);
+}
+
+/* post.css comes before this file on the dev server and after it in a build: what both speak about needs
+   two names here. */
+.prose .chat__app p {
+  margin: 0;
+  text-wrap: wrap;
+}
+
+.chat__app .chat__text {
+  font-size: inherit;
+}
+
+.prose .chat__said {
+  padding: 0;
+  list-style: none;
+}
+
+/* Face, bubble, time. */
+.prose .chat__line {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--face) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin: 0.3125rem 0 0;
+}
+
+.prose .chat__line--last:not(:last-child) {
+  margin-bottom: 0.6875rem;
+}
+
+.chat__app .chat__when,
+.chat__app time {
+  font-size: 0.6875rem;
+  letter-spacing: 0.005em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat__app .chat__when {
+  grid-column: 1 / -1;
+  padding-block: 0.5rem;
+  text-align: center;
+}
+
+.chat__when b {
+  font-weight: 600;
+}
+
+.chat__line > time {
+  grid-column: 3;
+}
+
+.chat__app .chat__who {
+  grid-column: 2 / -1;
+  padding: 0 0 0.1875rem 0.875rem;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+.chat__face {
+  grid-column: 1;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--of) 20%, #fff);
+}
+
+.chat__face svg {
+  width: 80%;
+  height: 80%;
+}
+
+.chat__face [data-eyes] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chat__text {
+  position: relative;
+  grid-column: 2;
+  isolation: isolate;
+  justify-self: start;
+  max-width: 25rem;
+  min-height: 2.5rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 1.25rem;
+  background: var(--their);
+}
+
+.chat__cut {
+  color: #5f5f64;
+}
+
+.chat__line--me .chat__text {
+  grid-column: 1 / -1;
+  justify-self: end;
+  background: var(--mine);
+  color: #fff;
+}
+
+.chat__line--me .chat__cut {
+  color: inherit;
+}
+
+/* The face and the tail are on the last one of a group. While the next one is being typed, that's the
+   last one that came. */
+.chat__line:not(.chat__line--last, [data-come]:has(+ .chat__line:not([data-come]))) .chat__face {
+  visibility: hidden;
+}
+
+.chat__line:where(.chat__line--last, [data-come]:has(+ .chat__line:not([data-come]))) .chat__text::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -6px;
+  width: 22px;
+  height: 18px;
+  background: var(--their);
+  clip-path: path('M6 0V6C6 11.5 4 15.5 0 17.6C5 18.6 10 17 13.2 13.8Z');
+}
+
+.chat__line--me .chat__text::after {
+  left: auto;
+  right: -6px;
+  background: #408cf6;
+  transform: scaleX(-1);
+}
+
+/* A sticker: white paper around the drawing. */
+.chat [data-part='cut'] {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.chat__then {
+  grid-column: 2;
+  display: flex;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 0.3125rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1.25rem;
+  background: #dfe5f3;
+}
+
+.chat__line--me .chat__then {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+.chat__then svg {
+  display: block;
+  width: 5.5rem;
+}
+
+.chat__heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chat__group,
+.chat__field {
+  display: none;
+}
+
+@media screen and (scripting: enabled) {
+  /* The drawing is the picture of the group: one place, always in sight. Somebody who can't see it still
+     hears it under its message. */
+  .chat__then {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .chat__group {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: grid;
+    justify-items: center;
+    padding: 0.625rem 0 1.25rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: linear-gradient(#fff calc(100% - 1.25rem), rgb(255 255 255 / 0));
+    /* The edge of the app, over which it passes. */
+    margin-inline: 1px;
+    pointer-events: none;
+  }
+
+  .chat__talk {
+    padding-top: 0;
+  }
+
+  /* It gets the focus once it's sent, only so that a keyboard goes on from there. */
+  :root .page .chat__line:focus-visible {
+    outline: none;
+  }
+
+  .chat__faces {
+    position: relative;
+    width: 100%;
+    height: var(--picture);
+  }
+
+  .chat__thing {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--picture) / 2);
+    display: grid;
+    place-items: center;
+    width: var(--picture);
+    height: var(--picture);
+    border-radius: 50%;
+    background: #dfe5f3;
+    box-shadow: 0 0 0 0.1875rem #fff;
+    transform: translateX(calc(var(--side, 0) * var(--aside))) scale(var(--big, 1));
+  }
+
+  .chat__thing[data-side] { --big: var(--two); transform-origin: 50% 100%; }
+  .chat__thing[data-side='left'] { --side: -1; }
+  .chat__thing[data-side='right'] { --side: 1; }
+  .chat__thing[data-out] { opacity: 0; }
+
+  .chat__thing svg {
+    display: block;
+    width: 76%;
+  }
+
+  .prose .chat__app .chat__name {
+    z-index: 1;
+    margin-top: -0.5rem;
+    padding: 0.1875rem 0.75rem;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 2px 10px rgb(0 0 0 / 0.1);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .chat__field {
+    display: block;
+    margin-top: 0.75rem;
+  }
+
+  .chat__send {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--thumb);
+    padding: 0.375rem 0.4375rem 0.375rem 0.9375rem;
+    border: 0;
+    border-radius: 1.375rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #d1d1d6;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root .page .chat__send:focus-visible {
+    border-radius: 1.375rem;
+  }
+
+  .chat__send svg {
+    flex: none;
+    width: 1.875rem;
+    height: 1.875rem;
+    fill: #408cf6;
+  }
+
+  .chat__send path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Sent: what's left is the picture of an empty field. */
+  .chat__send[hidden] {
+    display: none;
+  }
+
+  .chat[data-sent] .chat__field::after {
+    content: 'iMessage' / '';
+    display: block;
+    padding: 0.6875rem 0.9375rem;
+    min-height: var(--thumb);
+    border-radius: 1.375rem;
+    box-shadow: inset 0 0 0 1px #d1d1d6;
+    color: #8a8a8d;
+  }
+
+  /* Not there yet. The next one is being typed. */
+  .chat__line:not([data-come]) :is(.chat__text, .chat__face, .chat__who, time) { opacity: 0; }
+  .chat__line--me .chat__when time { opacity: 1 !important; }
+
+  .chat__dots {
+    position: absolute;
+    left: calc(var(--face) + 0.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 2.25rem;
+    padding-inline: 0.8125rem;
+    border-radius: 1.25rem;
+    background: var(--their);
+  }
+
+  .chat__dots i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #a3a3a8;
+  }
+}
+
+/* On a laptop the picture stands beside the conversation, in the middle of the window. */
+@media screen and (scripting: enabled) and (min-width: 656px) {
+  .chat {
+    --picture: 9rem;
+    --two: 0.7;
+    --aside: 3rem;
+  }
+
+  .chat__app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+
+  .chat__talk {
+    grid-area: 1 / 1;
+    padding: var(--gap-edge);
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .chat__group {
+    --tall: calc(var(--picture) + 2.5rem);
+    grid-area: 1 / 2;
+    align-self: start;
+    top: calc(50svh - var(--tall) / 2);
+    margin: 0;
+    padding: var(--gap-break) 0;
+    background: none;
+  }
+
+  .prose .chat__app .chat__name {
+    margin-top: var(--gap-row);
+  }
+}
+
+@media screen and (scripting: enabled) and (min-width: 1000px) {
+  .chat {
+    --picture: 13rem;
+    --two: 0.68;
+    --aside: 4.5rem;
+  }
+
+  .chat__app {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A new picture is laid on the old one, which leaves once it's covered. What stays slides over. */
+  .chat[data-ready] {
+    & .chat__thing { transition: transform var(--slide), opacity var(--answer); }
+    & .chat__thing[data-lands] { z-index: 1; transition: transform var(--slide), opacity var(--press); }
+    & .chat__thing[data-covered] { transition: opacity var(--answer) 160ms; }
+
+    /* A bubble grows out of its tail. */
+    & .chat__line[data-come] .chat__text { transform-origin: 0 100%; animation: chat-come var(--land); }
+    & .chat__line[data-come] :is(.chat__face, .chat__who, time) { transition: opacity var(--answer); }
+    /* Whoever just wrote blinks, once. */
+    & .chat__line[data-come] [data-eyes] { animation: chat-blink var(--move) 500ms; }
+    & .chat__line--me[data-come] .chat__text { transform-origin: 100% 100%; animation: chat-send var(--slide); }
+    & .chat__dots { animation: chat-come var(--answer); }
+    & .chat__dots i { animation: chat-dot 480ms calc(var(--i) * 110ms) ease-in-out 2; }
+  }
+
+  .chat__thing[data-above] { --big: 1.12; }
+  .chat__thing[data-above][data-side] { --big: calc(var(--two) * 1.12); }
+
+  .chat__send svg { transition: scale var(--answer); }
+  .chat__send:active svg { scale: 0.88; transition: scale var(--press); }
+}
+
+/* The same without going anywhere: one picture fades into the other. */
+@media (prefers-reduced-motion: reduce) {
+  .chat[data-ready] {
+    & .chat__thing { transition: opacity var(--answer); }
+    & .chat__thing[data-lands] { z-index: 1; }
+    & .chat__thing[data-covered] { transition: opacity var(--answer) 160ms; }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .prose .chat__app .chat__name {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes chat-come {
+  from { opacity: 0; transform: scale(0.86); }
+}
+
+/* From the field, up to its place. */
+@keyframes chat-send {
+  from { transform: translateY(3.5rem); }
+}
+
+@keyframes chat-blink {
+  50% { transform: scaleY(0.1); }
+}
+
+@keyframes chat-dot {
+  50% { opacity: 0.4; }
+}

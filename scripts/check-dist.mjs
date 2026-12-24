@@ -14,6 +14,8 @@ const FORBIDDEN = [
   { pattern: /__ASTRO_IMAGE_/, why: 'a picture that was never built, its place would be empty' },
   { pattern: /\[yann:/, why: 'a sentence only he can finish' },
 ]
+// A post may name the tool with a plain link to its site. The tool itself (script, toolbar, address) stays out.
+const LINK = /<a href="https:\/\/agentation\.dev\/?"[^>]*>Agentation<\/a>/g
 const NEEDED = ['index.html', '404.html', 'licenses.txt', 'og.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']
 
 const files = []
@@ -30,7 +32,7 @@ const problems = []
 const names = files.map((file) => file.slice(DIST.length))
 for (const [i, file] of files.entries()) {
   // Text files only: a picture could match by chance.
-  const text = /\.(html|js|css|svg|txt|xml|json)$/.test(file) ? readFileSync(file, 'utf8') : ''
+  const text = /\.(html|js|css|svg|txt|xml|json)$/.test(file) ? readFileSync(file, 'utf8').replace(LINK, '') : ''
   for (const { pattern, why } of FORBIDDEN) {
     if (pattern.test(names[i]) || pattern.test(text)) problems.push(`${names[i]} matches ${pattern}: ${why}`)
   }

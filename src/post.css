@@ -26,13 +26,13 @@
    moves while somebody reads is in the way. */
 @media (prefers-reduced-motion: no-preference) {
   .fresh .post header > *,
-  .fresh .prose {
+  .fresh .post__body {
     animation: enter var(--enter) calc(var(--turn, 0) * var(--apart)) backwards;
   }
 
   .fresh .post__line { --turn: 1; }
   .fresh .post__facts { --turn: 2; }
-  .fresh .prose { --turn: 3; }
+  .fresh .post__body { --turn: 3; }
   .fresh.flown .post__sign { animation: none; }
 }
 
@@ -122,11 +122,11 @@
   }
 }
 
-/* A title belongs to what follows it. */
+/* A title belongs to what follows it. A link to it leaves air above. */
 .prose :is(h2, h3) {
   letter-spacing: var(--track-heading);
   text-wrap: balance;
-  scroll-margin-top: var(--gap-break);
+  scroll-margin-top: var(--gap-section);
 }
 
 .prose h2 {
@@ -141,6 +141,11 @@
 
 .prose :is(h2, h3) + * {
   margin-top: var(--gap-row);
+}
+
+/* Two titles in a row are two levels, not one title on two lines. */
+.prose h2 + h3 {
+  margin-top: var(--gap-block);
 }
 
 .prose strong {
@@ -229,7 +234,7 @@
 .prose .clipped pre:is([data-language='text'], [data-language='plaintext'], [data-language='md'], [data-language='markdown']) code::before {
   content: '';
   float: inline-end;
-  width: 34px;
+  width: 22px;
   height: 1lh;
 }
 
@@ -261,6 +266,30 @@
 
 .prose td:first-child {
   color: var(--muted);
+}
+
+/* A character in front of the name of an agent (bots/), as tall as a line, so the row doesn't grow. The names
+   stand under each other, on one line as soon as there's room. */
+.bot svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.prose td:has(> .bot) {
+  position: relative;
+  padding-inline-start: calc(1.5rem + var(--gap-row));
+}
+
+td > .bot {
+  position: absolute;
+  inset: var(--gap-row) auto auto 0;
+}
+
+@media (min-width: 600px) {
+  td:has(> .bot) {
+    white-space: nowrap;
+  }
 }
 
 /* Something he has to write himself. Never leaves this Mac. */
@@ -405,10 +434,19 @@ button.side__paper:active {
   font: var(--text-body);
 }
 
+/* Its width is known before it loads, or its place is empty until then and a link to a title further down
+   lands short. One taller than the window is shown whole, on the paper. */
 .picture img {
-  width: auto;
-  max-width: 100%;
   max-height: 84svh;
+  object-fit: contain;
+  background: var(--sheet);
+}
+
+/* A drawing that explains stands on the page itself, without a frame. */
+.drawn svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .pair img {

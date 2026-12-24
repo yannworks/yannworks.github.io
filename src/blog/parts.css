@@ -1,0 +1,98 @@
+/* The parts of a long post, on its left (Parts.astro). It takes the room between the edge of the window and
+   the text, so where there's less than ten letters or so of it, there's no list. */
+.post__body {
+  position: relative;
+}
+
+.parts {
+  display: none;
+}
+
+@media (min-width: 80em) and (min-height: 37.5em) {
+  /* As tall as the text: that's how far the list stays in the window. */
+  .parts {
+    --wide: min(12.5rem, (100vw - var(--page)) / 2 + var(--col-name) - var(--gap-break) - var(--gap-block));
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(100% + var(--gap-break));
+    width: var(--wide);
+  }
+
+  /* Pressed, a part lands with its title level with the first line of the list. */
+  .parts nav {
+    position: sticky;
+    top: var(--gap-section);
+    max-height: calc(100vh - 2 * var(--gap-section));
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .parts ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .parts a {
+    display: block;
+    position: relative;
+    padding-block: var(--gap-touching);
+    padding-inline-start: var(--gap-block);
+    font: var(--text-note);
+    color: var(--muted);
+    text-wrap: balance;
+    transition: color var(--answer);
+  }
+
+  .parts [aria-current] {
+    color: var(--ink);
+  }
+
+  /* The arrow of the links (base.css), beside the words instead of under them. It fades: nothing slides
+     at the edge of the eye of somebody who reads. */
+  .parts a::before {
+    --half: calc(var(--link-line) * 0.6);
+    content: '';
+    position: absolute;
+    inset: calc(var(--gap-touching) + 0.75em - 0.2em) auto auto 2px;
+    width: 1rem;
+    height: 0.4em;
+    background: var(--link);
+    opacity: 0;
+    transition: opacity var(--answer);
+    clip-path: polygon(
+      0 calc(50% - var(--half)), calc(100% - 0.46em) calc(50% - var(--half)), calc(100% - 0.46em) calc(50% + var(--half)), 0 calc(50% + var(--half)),
+      0 calc(50% - var(--half)), calc(100% - 0.34em) calc(50% - var(--half)), calc(100% - 0.34em) 0,
+      100% 50%, calc(100% - 0.34em) 100%, calc(100% - 0.34em) calc(50% - var(--half))
+    );
+  }
+
+  .parts [aria-current]::before {
+    opacity: 1;
+  }
+
+  /* Inside, or the edge of the list would cut it. */
+  .page .parts a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .parts a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (forced-colors: active) {
+  .parts a::before {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+@media print {
+  .parts {
+    display: none;
+  }
+}

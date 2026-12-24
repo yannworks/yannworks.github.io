@@ -1,0 +1,64 @@
+/* Buttons made by agents, each in its frame (skill.ts), seen from closer: what differs is a few
+   pixels wide. All by the same amount, as much as the narrowest side of each screen can hold. */
+.side__paper:has(.skill) {
+  --closer: 1;
+  --room: 5.5rem;
+  position: relative;
+  height: calc(var(--room) * var(--closer));
+  padding: 0;
+  overflow: clip;
+}
+
+.skill {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% / var(--closer));
+  height: var(--room);
+  border: 0;
+  transform: scale(var(--closer));
+  transform-origin: 0 0;
+}
+
+@media (min-width: 375px) {
+  .side__paper:has(.skill) { --closer: 1.15; }
+}
+
+@media (min-width: 656px) {
+  .side__paper:has(.skill) { --closer: 1.75; }
+}
+
+@media (min-width: 1000px) {
+  .side__paper:has(.skill) { --closer: 2; }
+}
+
+/* Three of them. Side by side as soon as each has room for its real size. On a phone they stand one under the
+   other with their label beside them: all three stay in sight, and none is smaller than it was made. */
+.pair:has(> :nth-child(3) .skill) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 599px) {
+  .pair:has(> :nth-child(3) .skill) {
+    grid-template-columns: none;
+    row-gap: var(--gap-beside);
+
+    & .side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      column-gap: var(--gap-edge);
+    }
+
+    & figcaption {
+      margin: 0;
+    }
+  }
+}
+
+@media (min-width: 600px) {
+  .pair:has(> :nth-child(3) .skill) .side__paper { --closer: 1.15; }
+}
+
+@media (min-width: 1000px) {
+  .pair:has(> :nth-child(3) .skill) .side__paper { --closer: 1.75; }
+}

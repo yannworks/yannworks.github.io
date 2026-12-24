@@ -5,6 +5,7 @@ import Back from '../../layouts/Back.astro'
 import { Icon } from '../../icons/Icon'
 import { Posts, sign } from '../../blog/Posts'
 import Glue from '../../blog/Glue.astro'
+import Parts from '../../blog/Parts.astro'
 import { glue } from '../../blog/glue'
 import { getPosts, day, minutes, row } from '../../posts'
 import { SITE } from '../../site'
@@ -18,7 +19,7 @@ const { post, others } = Astro.props
 const { date, icon } = post.data
 const title = glue(post.data.title)
 const line = post.data.line && glue(post.data.line)
-const { Content } = await render(post)
+const { Content, headings } = await render(post)
 ---
 
 <Base title={`${post.data.title} · yann`} description={post.data.line ?? `${post.data.title}, a post by yann`} type="article">
@@ -30,7 +31,10 @@ const { Content } = await render(post)
       {line && <p class="post__line">{line}</p>}
       <p class="post__facts muted"><time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time> <span>{minutes(post.body)} min read</span></p>
     </header>
-    <article class="prose"><Glue><Content /></Glue></article>
+    <div class="post__body">
+      <Parts headings={headings} />
+      <article class="prose"><Glue><Content /></Glue></article>
+    </div>
     <footer>
       <p class="post__end">My DMs are open on <a class="mark" href={SITE.x} target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="yannworks on x, opens a new tab"><Icon name="x" /></a>.</p>
       {others.length > 0 && <><h2>More posts</h2><Posts posts={others} /></>}
@@ -40,11 +44,13 @@ const { Content } = await render(post)
   <script>
     import { alive } from '../../icons/alive'
     import { clips } from '../../blog/clips'
+    import { parts } from '../../blog/parts'
     import { pieces } from '../../blog/pieces'
     import { enter } from '../../enter'
     const prose = document.querySelector('.prose')!
     clips(prose)
     pieces(prose)
+    parts(document)
     alive()
     enter(document.querySelectorAll('.prose .piece'))
   </script>

@@ -1,5 +1,8 @@
 // What moves in a post. Each piece is already in the HTML (markdown.ts); this puts a hand on it.
 
+import { chats } from './chat'
+import { skills } from './skill'
+
 /** An experiment starts when the reader gets near it. React comes with the first one. */
 function live(figure: HTMLElement) {
   const near = new IntersectionObserver(async ([entry]) => {
@@ -97,9 +100,22 @@ function card(image: HTMLImageElement) {
   if (!image.hasAttribute('src') || (image.complete && !image.naturalWidth)) lost()
 }
 
+/** A drawing plays its movement once, when most of it can be seen. Less motion is in the drawing's own CSS. */
+function drawn(drawing: HTMLElement) {
+  const look = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    look.disconnect()
+    drawing.querySelector('svg')?.classList.add('play')
+  }, { threshold: 0.6 })
+  look.observe(drawing)
+}
+
 export function pieces(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>('[data-drawn]').forEach(drawn)
   root.querySelectorAll<HTMLElement>('.live').forEach(live)
   root.querySelectorAll<HTMLElement>('.side .button').forEach(press)
+  skills(root)
+  chats(root)
   icons([...root.querySelectorAll<HTMLElement>('[data-play]')])
   root.querySelectorAll<HTMLImageElement>('.piece img').forEach(card)
 }
