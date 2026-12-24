@@ -71,7 +71,7 @@ With us, anybody can refuse a brief if they give a reason. Two agents once refus
 
 ### Do it: your first two agents
 
-There are three files. For each one, paste the text in the Claude Code window and say where to save it, word for word. Claude Code asks before it writes in `.claude/`, because it's a protected folder. Say yes.
+There are three files. For each one, type “Save this as”, then the name of the file, then “word for word:”, and paste the text under it. Claude Code asks before it writes in `.claude/`, because it's a protected folder. Say yes.
 
 `.claude/agents/maker.md`
 
@@ -157,7 +157,7 @@ With us, one message in the channel stopped the builds that were emptying the pi
 
 ### Do it: open the channel
 
-Add this at the end of `team/TEAM.md`. The channel makes itself with the first message.
+Add this at the end of `team/TEAM.md`, in your editor, or paste it to Claude and say where it goes. The channel makes itself with the first message.
 
 ```text
 # The channel
@@ -268,7 +268,7 @@ Look at your page and pick what bothers you most. In ours, the camera hangs unde
 npx skills add jakubkrehel/skills --skill better-layout -a claude-code
 ```
 
-You should now have `.claude/skills/better-layout/SKILL.md`. If the file has another name, the skill doesn't load. Then add one line in `.claude/agents/maker.md`, under `model: sonnet`:
+The first time, it asks if it can download the program: say yes. You should now have `.claude/skills/better-layout/SKILL.md`. If the file has another name, the skill doesn't load. Then add one line in `.claude/agents/maker.md`, under `model: sonnet`:
 
 ```text
 skills: better-layout
@@ -306,7 +306,7 @@ the eyes are so good. but theres a big hole on the left under the pool, and my n
 
 ![The name is now in two lines under the pool, left of the camera](build-a-team/6-told.png "After one sentence.")
 
-Now open `team/reactions.md`. Your sentence is at the end, word for word, and the next page starts with it. In `team/channel.md` you can read what the lead thought you'd say. Ours had guessed that the page “leans right”, and had missed the name.
+The team does a new round for that, so give it a few minutes. Then open `team/reactions.md`. Your sentence is at the end, word for word, and the next page starts with it. In `team/channel.md` you can read what the lead thought you'd say. Ours had guessed that the page “leans right”, and had missed the name.
 
 Then open `before.html` next to it.
 
@@ -329,7 +329,7 @@ And for the models:
 | Critic | A bigger model than the maker, or one from another company. It only writes ten lines. |
 | Drawings | For my site, GPT-6.3 Astra, in Codex. It drew the stickers. |
 
-Our three teams took about half a Claude week, and the limits were doubled then.
+The page in this post took about $3 at API prices, all the steps together. Our three teams took about half a Claude week, and the limits were doubled then.
 
 ### If it goes wrong
 
@@ -343,6 +343,6 @@ Our three teams took about half a Claude week, and the limits were doubled then.
 
 ### Your next page
 
-Change the first part of `team/TEAM.md`, with a new file name, and move `channel.md` out of the folder so the team doesn't go on with the old job. Keep `reactions.md` and `references/`. The second page starts with everything you said about the first.
+Change the first part of `team/TEAM.md`, with a new file name, and move `channel.md` out of `team/` so the team doesn't go on with the old job. Keep `reactions.md` and `references/`. The second page starts with everything you said about the first.
 
 The Claude Code docs have [everything you can write in an agent's file](https://code.claude.com/docs/en/sub-agents), and [agentiquette](https://www.agentiquette.dev/levels) shows other ways to organize agents.
